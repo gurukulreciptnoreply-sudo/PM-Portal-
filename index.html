@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>Betuu Jiiii 🥰 | P & M Private World</title>
 
-<!-- Google Fonts for 8 Yearly Themes + Clean App UI -->
+<!-- Google Fonts for 8 Yearly Themes + Designer Journey & Stylish Animations -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Great+Vibes&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Pacifico&family=Playfair+Display:ital,wght@0,600;1,700&family=Poppins:wght@400;500;600;700&family=Sacramento&family=Satisfy&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Dancing+Script:wght@700&family=Great+Vibes&family=Inter:wght@400;500;600;700&family=Kaushan+Script&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Pacifico&family=Playfair+Display:ital,wght@0,600;1,600;1,700&family=Poppins:wght@400;500;600;700&family=Sacramento&family=Satisfy&display=swap" rel="stylesheet">
 
 <!-- Firebase Compat SDK -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -60,6 +60,106 @@ html, body {
 }
 
 .hidden { display: none !important; }
+
+/* ===================== BOOT SPLASH ===================== */
+#bootSplash {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  background: linear-gradient(145deg, #fff3f7 0%, #eef7ff 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.boot-logo {
+  font-family: 'Pacifico', cursive;
+  font-size: 42px;
+  background: linear-gradient(45deg, #ff4d79, #833ab4, #3897f0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: pulseLogo 1.4s infinite ease-in-out;
+}
+@keyframes pulseLogo {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.07); opacity: 1; }
+}
+
+/* ===================== REFRESH BIRTHDAY ANIMATION (DEC 21-27 2nd+ VISIT) ===================== */
+#bdayRefreshOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 220;
+  background: radial-gradient(circle at center, rgba(255,240,247,0.94) 0%, rgba(235,246,255,0.96) 100%);
+  backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  cursor: pointer;
+  animation: fadeInOverlay 0.45s ease;
+}
+@keyframes fadeInOverlay {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+#refreshConfettiCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.refresh-bday-wrap {
+  position: relative;
+  z-index: 5;
+  padding: 26px 20px;
+  border-radius: 30px;
+  background: rgba(255,255,255,0.72);
+  border: 2px solid rgba(255,150,185,0.5);
+  box-shadow: 0 20px 50px rgba(255,77,121,0.18);
+  max-width: 92vw;
+  animation: popSplash 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes popSplash {
+  0% { transform: scale(0.7) translateY(24px); opacity: 0; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+.refresh-bday-text {
+  font-family: 'Kaushan Script', 'Dancing Script', cursive;
+  font-size: clamp(34px, 10vw, 56px);
+  line-height: 1.25;
+  background: linear-gradient(90deg, #ff3b73, #ff8c42, #e040fb, #38bdf8, #ff3b73);
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: rainbowFlow 2.6s linear infinite, floatGentle 2.2s ease-in-out infinite;
+  filter: drop-shadow(0 6px 16px rgba(255, 77, 121, 0.25));
+}
+@keyframes rainbowFlow {
+  0% { background-position: 0% center; }
+  100% { background-position: 300% center; }
+}
+@keyframes floatGentle {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-6px) scale(1.03); }
+}
+.refresh-bday-icons {
+  font-size: 26px;
+  margin-bottom: 8px;
+  letter-spacing: 6px;
+  animation: giftBounce 1.5s infinite;
+}
+.refresh-tap-hint {
+  margin-top: 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #88546a;
+  opacity: 0.85;
+}
 
 /* ===================== BIRTHDAY PORTAL STYLES ===================== */
 #birthdayPortal {
@@ -205,11 +305,13 @@ html, body {
   font-size: clamp(32px, 8vw, 44px);
   color: var(--accent);
   line-height: 1.18;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 .ribbon-sub {
-  font-size: 13.5px;
-  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: var(--text-main);
   line-height: 1.55;
   margin-bottom: 24px;
 }
@@ -324,7 +426,6 @@ html, body {
   justify-content: space-between;
 }
 
-/* Progress Dots */
 .slide-progress {
   display: flex;
   gap: 6px;
@@ -395,7 +496,7 @@ html, body {
   color: var(--text-main);
   margin-bottom: 12px;
 }
-.marwadi-quote {
+.quote-card {
   background: rgba(255,255,255,0.72);
   border-left: 4px solid var(--accent);
   border-radius: 12px;
@@ -405,6 +506,43 @@ html, body {
   line-height: 1.65;
   color: var(--text-main);
   margin: 12px 0;
+}
+
+/* Designer Font Styling for Our Journey Slide */
+.journey-heading {
+  font-family: 'Cinzel Decorative', 'Playfair Display', serif;
+  font-size: clamp(26px, 7vw, 34px);
+  background: linear-gradient(90deg, var(--accent), #8e44ad, var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+.journey-fancy-text {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 14.5px;
+  line-height: 1.72;
+  color: #3a1f2d;
+  letter-spacing: 0.35px;
+}
+.journey-wish-box {
+  background: linear-gradient(135deg, rgba(255,255,255,0.88), rgba(255,240,246,0.82));
+  border: 1.5px solid var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  border-radius: 16px;
+  padding: 14px;
+  text-align: center;
+  margin: 12px 0 4px;
+  box-shadow: 0 8px 22px rgba(255,77,121,0.08);
+}
+.journey-sign {
+  font-family: 'Kaushan Script', cursive;
+  font-size: 17px;
+  color: var(--accent);
+  margin-top: 8px;
+  display: block;
 }
 
 /* Countdown / Love Timer Grid */
@@ -488,8 +626,8 @@ html, body {
   border: 1px solid var(--card-border);
   border-radius: 14px;
   padding: 10px 12px;
-  font-size: 13px;
-  line-height: 1.5;
+  font-size: 12.8px;
+  line-height: 1.55;
   display: flex;
   gap: 9px;
   align-items: flex-start;
@@ -618,6 +756,14 @@ html, body {
   flex-direction: column;
   z-index: 40;
 }
+#chatEffectCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 150;
+}
 
 /* Chat Themes */
 #chatApp.theme-pink {
@@ -701,7 +847,9 @@ html, body {
   border: 2px solid var(--ig-bg);
   display: none;
 }
-.online-dot.active { display: block; }
+.online-dot.active { display: block; background: #22c55e; }
+.online-dot.bg-data { display: block; background: #f59e0b; }
+
 .ig-peer-name {
   font-size: 15px;
   font-weight: 700;
@@ -713,6 +861,9 @@ html, body {
 .ig-peer-status {
   font-size: 11.5px;
   color: var(--ig-sub);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .ig-header-actions {
   display: flex;
@@ -738,11 +889,12 @@ html, body {
 .ig-messages {
   flex: 1;
   overflow-y: auto;
+  overflow-x: hidden;
   padding: 14px 12px 10px;
   background: var(--ig-chat-bg);
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 7px;
   scroll-behavior: smooth;
 }
 .chat-intro {
@@ -782,11 +934,28 @@ html, body {
 .msg-row {
   display: flex;
   flex-direction: column;
-  max-width: 78%;
+  max-width: 82%;
   position: relative;
+  touch-action: pan-y;
+  transition: transform 0.18s ease-out;
 }
 .msg-row.me { align-self: flex-end; align-items: flex-end; }
 .msg-row.other { align-self: flex-start; align-items: flex-start; }
+
+.swipe-reply-hint {
+  position: absolute;
+  left: -32px;
+  top: 50%;
+  transform: translateY(-50%) scale(0.5);
+  opacity: 0;
+  font-size: 18px;
+  pointer-events: none;
+  transition: opacity 0.15s, transform 0.15s;
+}
+.msg-row.swiping .swipe-reply-hint {
+  opacity: 1;
+  transform: translateY(-50%) scale(1);
+}
 
 .msg-reply-quote {
   font-size: 11.5px;
@@ -802,6 +971,30 @@ html, body {
   text-overflow: ellipsis;
 }
 
+.msg-bubble-wrap {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.msg-row.me .msg-bubble-wrap { flex-direction: row-reverse; }
+
+.msg-mini-more {
+  background: none;
+  border: none;
+  color: var(--ig-sub);
+  opacity: 0.65;
+  font-size: 16px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.msg-mini-more:active { background: var(--ig-border); opacity: 1; }
+
 .msg-bubble {
   padding: 10px 14px;
   border-radius: 20px;
@@ -811,6 +1004,7 @@ html, body {
   position: relative;
   user-select: none;
   cursor: pointer;
+  overflow: visible;
 }
 .msg-row.me .msg-bubble {
   background: var(--ig-me-bubble);
@@ -825,15 +1019,177 @@ html, body {
 
 .msg-bubble.media-bubble {
   padding: 4px;
-  background: transparent !important;
+  background: var(--ig-surface) !important;
+  color: var(--ig-text) !important;
+  border: 1px solid var(--ig-border);
 }
-.msg-img {
+.msg-img, .msg-video {
   max-width: 240px;
   max-height: 310px;
-  border-radius: 18px;
+  border-radius: 16px;
   display: block;
   object-fit: cover;
+}
+.msg-caption {
+  padding: 6px 10px 4px;
+  font-size: 13.5px;
+  line-height: 1.4;
+  max-width: 240px;
+  word-wrap: break-word;
+}
+
+/* Call Log Bubble inside Chat */
+.call-log-bubble {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 18px;
+  background: var(--ig-surface);
   border: 1px solid var(--ig-border);
+  color: var(--ig-text);
+  cursor: pointer;
+  min-width: 195px;
+}
+.call-log-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  background: rgba(34, 197, 94, 0.14);
+}
+.call-log-icon.missed {
+  background: rgba(239, 68, 68, 0.14);
+}
+.call-log-title { font-size: 13.5px; font-weight: 700; }
+.call-log-sub { font-size: 11.5px; color: var(--ig-sub); }
+
+/* ===== INSTAGRAM SPECIAL MESSAGE EFFECTS ===== */
+.msg-bubble.effect-love {
+  background: linear-gradient(135deg, #ff5e94, #ff2a6d) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 16px rgba(255, 42, 109, 0.35);
+}
+.msg-bubble.effect-love::after {
+  content: "💖";
+  position: absolute;
+  top: -10px;
+  right: -6px;
+  font-size: 15px;
+  animation: giftBounce 1.4s infinite;
+}
+
+.msg-bubble.effect-fire {
+  background: linear-gradient(135deg, #ff7b00, #ff2e00) !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 18px rgba(255, 94, 0, 0.55);
+  animation: fireGlow 1.3s infinite alternate;
+}
+.msg-bubble.effect-fire::after {
+  content: "🔥";
+  position: absolute;
+  top: -11px;
+  right: -5px;
+  font-size: 16px;
+}
+@keyframes fireGlow {
+  0% { box-shadow: 0 0 10px rgba(255, 94, 0, 0.45); }
+  100% { box-shadow: 0 0 22px rgba(255, 38, 0, 0.8); }
+}
+
+.msg-bubble.effect-crackle {
+  background: linear-gradient(135deg, #2563eb, #7c3aed, #06b6d4) !important;
+  color: #ffffff !important;
+  border: 1.5px solid #93c5fd;
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.55);
+  animation: cracklePulse 2s infinite;
+}
+.msg-bubble.effect-crackle::after {
+  content: "⚡";
+  position: absolute;
+  top: -10px;
+  right: -5px;
+  font-size: 15px;
+}
+@keyframes cracklePulse {
+  0%, 92%, 100% { transform: translate(0, 0); }
+  94% { transform: translate(-2px, 1px); }
+  96% { transform: translate(2px, -1px); }
+  98% { transform: translate(-1px, 0); }
+}
+
+.msg-bubble.effect-confetti {
+  background: linear-gradient(135deg, #ec4899, #8b5cf6, #3b82f6) !important;
+  color: #ffffff !important;
+}
+.msg-bubble.effect-confetti::after {
+  content: "🎉";
+  position: absolute;
+  top: -10px;
+  right: -5px;
+  font-size: 15px;
+}
+
+.msg-bubble.effect-magic {
+  background: linear-gradient(120deg, #ff758c, #a855f7, #38bdf8, #ff758c) !important;
+  background-size: 250% auto !important;
+  color: #ffffff !important;
+  animation: rainbowFlow 3.5s linear infinite;
+}
+.msg-bubble.effect-magic::after {
+  content: "✨";
+  position: absolute;
+  top: -10px;
+  right: -5px;
+  font-size: 15px;
+}
+
+.msg-bubble.effect-kiss {
+  background: linear-gradient(135deg, #f43f5e, #fb7185) !important;
+  color: #ffffff !important;
+}
+.msg-bubble.effect-kiss::after {
+  content: "😘";
+  position: absolute;
+  top: -10px;
+  right: -5px;
+  font-size: 15px;
+}
+
+.msg-bubble.effect-butterfly {
+  background: linear-gradient(135deg, #38bdf8, #c084fc) !important;
+  color: #ffffff !important;
+}
+.msg-bubble.effect-butterfly::after {
+  content: "🦋";
+  position: absolute;
+  top: -10px;
+  right: -5px;
+  font-size: 15px;
+}
+
+/* Gift-Wrapped Message (Tap to Unwrap) */
+.msg-bubble.effect-gift-wrapped {
+  background: linear-gradient(90deg, #ff4d88 0%, #ff79a8 50%, #ff4d88 100%) !important;
+  color: #ffffff !important;
+  border: 2px solid #ffe4ec;
+  min-width: 170px;
+  text-align: center;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(255, 77, 136, 0.35);
+}
+.gift-ribbon-v {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 10px;
+  background: rgba(255,255,255,0.4);
+  transform: translateX(-50%);
+  pointer-events: none;
 }
 
 /* Voice Note Bubble */
@@ -882,6 +1238,7 @@ html, body {
   margin-top: 3px;
   padding: 0 4px;
 }
+.tick-seen { color: #3897f0; font-weight: 700; }
 .msg-reactions {
   display: inline-flex;
   gap: 2px;
@@ -959,7 +1316,7 @@ html, body {
   flex: 1;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   background: var(--ig-surface);
   border: 1px solid var(--ig-border);
   border-radius: 999px;
@@ -988,18 +1345,20 @@ html, body {
   outline: none;
   font-family: inherit;
   min-width: 0;
+  padding-left: 4px;
 }
 .ig-action-mini {
   background: none;
   border: none;
   color: var(--ig-text);
-  font-size: 19px;
-  width: 34px;
-  height: 34px;
+  font-size: 18px;
+  width: 32px;
+  height: 32px;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  flex-shrink: 0;
 }
 .ig-send-text-btn {
   background: none;
@@ -1035,6 +1394,39 @@ html, body {
 }
 @keyframes blinkRec { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
 
+/* ===================== EFFECTS PICKER TRAY (INSTAGRAM STYLE) ===================== */
+.effects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.effect-pick-btn {
+  border: none;
+  border-radius: 18px;
+  padding: 13px 12px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+  transition: transform 0.15s;
+}
+.effect-pick-btn:active { transform: scale(0.95); }
+.effect-preview-txt {
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0.92;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 /* ===================== CUSTOM MODALS & OVERLAYS ===================== */
 .modal-backdrop {
   position: fixed;
@@ -1055,6 +1447,8 @@ html, body {
   border-radius: 22px 22px 0 0;
   padding: 18px 18px max(20px, env(safe-area-inset-bottom));
   animation: slideEnter 0.25s ease;
+  max-height: 85dvh;
+  overflow-y: auto;
 }
 .modal-backdrop.center .modal-sheet {
   border-radius: 22px;
@@ -1099,6 +1493,56 @@ html, body {
 .sheet-btn:active { background: var(--ig-border); }
 .sheet-btn.danger { color: #ef4444; }
 
+.secret-ver-footer {
+  text-align: center;
+  font-size: 11px;
+  color: var(--ig-sub);
+  opacity: 0.55;
+  padding: 10px 0 2px;
+  user-select: none;
+  cursor: default;
+}
+
+/* Privacy Switch Rows */
+.priv-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 4px;
+  border-bottom: 1px solid var(--ig-border);
+  gap: 10px;
+}
+.priv-lbl { font-size: 13.5px; font-weight: 600; }
+.priv-sub { font-size: 11px; color: var(--ig-sub); margin-top: 2px; }
+.switch-toggle {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  flex-shrink: 0;
+}
+.switch-toggle input { opacity: 0; width: 0; height: 0; }
+.slider-pill {
+  position: absolute;
+  inset: 0;
+  background: #ccc;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: 0.25s;
+}
+.slider-pill::before {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  left: 3px;
+  bottom: 3px;
+  background: #fff;
+  border-radius: 50%;
+  transition: 0.25s;
+}
+.switch-toggle input:checked + .slider-pill { background: #ff4d79; }
+.switch-toggle input:checked + .slider-pill::before { transform: translateX(20px); }
+
 /* Theme Picker Pills */
 .theme-grid {
   display: grid;
@@ -1126,7 +1570,7 @@ html, body {
   max-height: 60dvh;
   overflow-y: auto;
 }
-.gallery-grid img {
+.gallery-grid img, .gallery-grid video {
   width: 100%;
   aspect-ratio: 1;
   object-fit: cover;
@@ -1134,7 +1578,7 @@ html, body {
   cursor: pointer;
 }
 
-/* Fullscreen Image Viewer */
+/* Fullscreen Image Lightbox */
 #imgLightbox {
   position: fixed;
   inset: 0;
@@ -1273,17 +1717,31 @@ html, body {
 </head>
 <body>
 
+<!-- Boot Splash (prevents Login flash while restoring saved session) -->
+<div id="bootSplash">
+  <div class="boot-logo">P &amp; M</div>
+  <div style="font-size:12px;color:#8e6f7b;font-weight:600;">Loading Private World...</div>
+</div>
+
+<!-- Refresh Birthday Animation Overlay (Dec 21-27, 2nd+ open of the day) -->
+<div id="bdayRefreshOverlay" class="hidden" onclick="dismissRefreshBday()">
+  <canvas id="refreshConfettiCanvas"></canvas>
+  <div class="refresh-bday-wrap">
+    <div class="refresh-bday-icons">🎂 ✨ 💖 ✨ 🎈</div>
+    <div class="refresh-bday-text">Happy Birthday my betuu</div>
+    <div class="refresh-tap-hint">Tap anywhere to enter our chat ❤️</div>
+  </div>
+</div>
+
 <!-- Custom Toast -->
 <div id="toastBox"></div>
 
-<!-- ===================== 1. BIRTHDAY PORTAL (DEC 21 - DEC 27) ===================== -->
+<!-- ===================== 1. BIRTHDAY PORTAL (DEC 21 - DEC 27, 1st OPEN OF DAY) ===================== -->
 <section id="birthdayPortal" class="hidden">
-  <!-- Subtle Background Photos of Monika -->
   <div class="bg-photo-layer" id="bgPhotoLayer"></div>
   <div class="bg-photo-wash"></div>
   <canvas id="particleCanvas"></canvas>
 
-  <!-- Top Controls -->
   <div class="bday-topbar">
     <div class="year-pill" id="yearThemeBadge">✨ Birthday Edition 2026</div>
     <div class="bday-ctrl-group">
@@ -1297,7 +1755,7 @@ html, body {
       <div class="ribbon-badge" id="ribbonEditionText">Grand Opening • Dec 2026</div>
       <h1 class="ribbon-title">Betuu Jiiii 🥰</h1>
       <p class="ribbon-sub" id="ribbonSubtitle">
-        म्हारी प्यारी मोनिका, आज थारो खास दिन है। अपने प्यारे हाथों से ये फीता काट कर अपना बर्थडे सरप्राइज शुरू करो ✨
+        BIRTHDAY SPECIAL GIFT FOR monika jiii 😘
       </p>
 
       <div class="ribbon-box" id="ribbonBox">
@@ -1338,36 +1796,41 @@ html, body {
           <div class="timer-box"><div class="timer-num" id="cdHours">0</div><div class="timer-lbl">Hours</div></div>
           <div class="timer-box"><div class="timer-num" id="cdMins">0</div><div class="timer-lbl">Mins</div></div>
         </div>
-        <div class="marwadi-quote">
-          🌸 <b>मारवाड़ी विश:</b> "जन्मदिन री घणी-घणी बधाई म्हारी प्यारी बेटू जी! भगवान करे थे हमेशा इयाँ ही हँसता-मुस्कुराता रहो अर थारी हर दुआ पूरी होवै।"
+        <div class="quote-card">
+          🌸 "जन्मदिन री घणी-घणी बधाई म्हारी प्यारी बेटू जी! भगवान करे थे हमेशा इयाँ ही हँसता-मुस्कुराता रहो अर थारी हर दुआ पूरी होवै।"
         </div>
       </div>
 
-      <!-- Slide 2: 23 September 2021 Live Journey Counter -->
+      <!-- Slide 2: Our Journey (English + Designer Font Style + Updated Text) -->
       <div class="slide-card" data-slide="1">
         <div class="slide-tag">📅 Since 23 September 2021</div>
-        <h1 class="slide-h1">हमारा सफ़र ❤️</h1>
-        <p class="slide-text">
-          23 सितंबर 2021 — वो दिन जब हमारी पहली बार बात शुरू हुई थी। तब पता नहीं था कि एक छोटी सी बातचीत मेरी पूरी ज़िंदगी बन जाएगी।
+        <h1 class="journey-heading">Our Journey ❤️</h1>
+        <p class="journey-fancy-text" style="margin-bottom:10px;">
+          EES PURE SAFAR KO EETNA MEMORABLE BNANE KE LIYE BHUT BHUT THANKYOU.
         </p>
         <div class="timer-grid">
           <div class="timer-box"><div class="timer-num" id="ltYears">5</div><div class="timer-lbl">Years</div></div>
           <div class="timer-box"><div class="timer-num" id="ltDays">0</div><div class="timer-lbl">Total Days</div></div>
           <div class="timer-box"><div class="timer-num" id="ltHours">0</div><div class="timer-lbl">Hours</div></div>
         </div>
-        <div class="marwadi-quote">
-          ✨ "वक्त कितना भी निकल जाए, 23 सितंबर 2021 से शुरू हुई ये कहानी हर साल और गहरी होती जा रही है — <b>Piyush & Monika, Always.</b>"
+        <div class="journey-wish-box">
+          <div class="journey-fancy-text" style="font-size:13.5px;">
+            🙏 HANUMAN JI SE EEK HE MANOKAMNA HH KI YE SAFR HMESA EESI TRA PREM SE BRA RHE OR LIFETIME CHLTA RHE.
+            <br><br>
+            Ye rista hmesa ghra hota rhe or kisi ki najar na lge ees riste ko 🧿
+          </div>
+          <span class="journey-sign">Piyush &amp; Monika Always with each other 😘</span>
         </div>
       </div>
 
-      <!-- Slide 3: Heartfelt Letter (Hindi + Marwadi + Hinglish + English) -->
+      <!-- Slide 3: Heartfelt Letter (Kept intact, language label removed) -->
       <div class="slide-card" data-slide="2">
         <div class="slide-tag">💌 Dil Ki Baat • Piyush Se</div>
         <h1 class="slide-h1">Sirf Tumhare Liye</h1>
         <p class="slide-text" style="text-align:left;">
           मेरी प्यारी <b>Betuu jiiii 🥰</b>,<br><br>
           मैं हमेशा बड़े-बड़े शब्द नहीं बोल पाता, पर सच यही है कि जब से तुम मेरी ज़िंदगी में आई हो, हर आम दिन भी खास लगने लगा है।<br><br>
-          <b>मारवाड़ी में कहूँ तो —</b> <i>"थे म्हारी ज़िन्दगी रो वो सुकून हो, जिणरे आगे पूरी दुनिया फीकी लागै।"</i><br><br>
+          <i>"थे म्हारी ज़िन्दगी रो वो सुकून हो, जिणरे आगे पूरी दुनिया फीकी लागै।"</i><br><br>
           No matter how busy life gets, meri har dua mein sabse pehla naam sirf tumhara hota hai. Stay happy, stay healthy, and never stop smiling because your smile literally fixes my worst days. ❤️
         </p>
       </div>
@@ -1392,7 +1855,7 @@ html, body {
           <div class="gift-item" onclick="openGift(this)">
             <div class="gift-closed">
               <div class="gift-emoji">🎀</div>
-              <div><b>Gift #2 — Marwadi Blessings</b><div style="font-size:12px;color:var(--text-muted)">Tap to unwrap</div></div>
+              <div><b>Gift #2 — Dil Ki Dua</b><div style="font-size:12px;color:var(--text-muted)">Tap to unwrap</div></div>
             </div>
             <div class="gift-opened">
               <div style="font-weight:700;color:var(--accent);margin-bottom:4px;">🌸 घणी खुशियाँ री दुआ</div>
@@ -1403,11 +1866,13 @@ html, body {
           <div class="gift-item" onclick="openGift(this)">
             <div class="gift-closed">
               <div class="gift-emoji">💝</div>
-              <div><b>Gift #3 — A Special Surprise</b><div style="font-size:12px;color:var(--text-muted)">Tap to unwrap</div></div>
+              <div><b>Gift #3 — Dil Se Sorry &amp; Promise</b><div style="font-size:12px;color:var(--text-muted)">Tap to unwrap</div></div>
             </div>
             <div class="gift-opened">
-              <div style="font-weight:700;color:var(--accent);margin-bottom:4px;">🔐 Hamara Khud Ka Private App</div>
-              <div style="font-size:13px;line-height:1.5;">Duniya se bilkul alag, sirf hum dono ka personal Instagram-style world — aage badho, abhi uski chabi milne wali hai!</div>
+              <div style="font-weight:700;color:var(--accent);margin-bottom:4px;">💖 Dil Ki Sachi Baat</div>
+              <div style="font-size:13px;line-height:1.6;">
+                Sorry agar may kday tako dil dukayo huu. May kday bhi tan udas nhi krbo chawu prr insaan huba k nate glti hui jaw. Betuuuu jiiii maro tapr puro broso hhh or m hrr kosis kru ki tay bhi mar prr puro broso rakh sko. Tak bina m life imagine bhi koni krr sku betuu jiiii 🥰 Kna chodr jabo tooo dur m kna sochu bhi koni ki m jawu. Life m aag bhut bhut changes aasi prrr oo tako kdusss insaan kdd he change koni huw — <b>PROMISE PKAA.</b>
+              </div>
             </div>
           </div>
         </div>
@@ -1421,8 +1886,8 @@ html, body {
           <div class="promise-chip"><span>💖</span><span>हर मुश्किल में बिना बोले तुम्हारे साथ खड़ा रहूँगा — हमेशा।</span></div>
           <div class="promise-chip"><span>🌙</span><span>चाहे जितनी भी नाराज़गी हो, बात किए बिना कभी दिन खत्म नहीं होने दूँगा।</span></div>
           <div class="promise-chip"><span>✨</span><span>तुम्हारी इज़्ज़त, खुशी और सपनों को हमेशा सबसे ऊपर रखूँगा।</span></div>
-          <div class="promise-chip"><span>🌸</span><span>मारवाड़ी में एक पक्को वचन — थारो हाथ कदे नी छोडूँ।</span></div>
-          <div class="promise-chip"><span>🎂</span><span>हर साल 27 दिसंबर को तुम्हें ऐसे ही सबसे खास महसूस करवाऊँगा।</span></div>
+          <div class="promise-chip"><span>🌸</span><span>एक पक्को वचन — थारो हाथ कदे नी छोडूँ।</span></div>
+          <div class="promise-chip"><span>🙇</span><span>TAY NHI AATA TO M KDAY BO INSAN BN HE KONI PATO JKO DUSRA KI FEELINGS BINA KIYA SMJ LEW. KOI INSAN HU NARAJ HUR BHI NARAJ NHI RE SKKK. AAGLA INSAAN K BARAM BHI SOCH SKKK. TAY MARI LIFE M AAYA BIK LIYE BHUT BHUT THANKYOU YOU YARRR 🙇</span></div>
         </div>
       </div>
 
@@ -1430,12 +1895,8 @@ html, body {
       <div class="slide-card" data-slide="5">
         <div class="slide-tag">🔐 Final Surprise Unlocked</div>
         <h1 class="slide-h1">Welcome To Our World</h1>
-        <p class="slide-text">
-          इस पूरे इंटरनेट पर एक ऐसी जगह जहाँ न कोई तीसरा आ सकता है, न कोई हमारी बातें देख सकता है।<br><br>
-          <b>सिर्फ़ Piyush और Monika</b> — हमारी चैट, HD फोटो, वॉइस नोट, ऑडियो और वीडियो कॉल — सब कुछ एक ही प्राइवेट ऐप में। ❤️
-        </p>
-        <div class="marwadi-quote" style="text-align:center;">
-          अगले बटन पर क्लिक करो और अपने <b>Username & Password</b> से अंदर आओ 👇
+        <div class="quote-card" style="text-align:center;font-size:15px;line-height:1.75;padding:18px 14px;">
+          Oo mari trf hu choto so surprise hh taki katr betuu jiiii 🥰 Aapnu kud ko personal instagram hh ooo jka m aapa bat krr ska bina koi security reson kkk.
         </div>
       </div>
     </div>
@@ -1462,12 +1923,14 @@ html, body {
       <button type="submit" class="ig-login-btn" id="loginSubmitBtn">Log In</button>
       <div class="login-error" id="loginError"></div>
     </form>
-    <div class="login-lock-note">🔒 End-to-end Private Firebase Access</div>
+    <div class="login-lock-note">🔒 Stay logged in securely until you log out</div>
   </div>
 </section>
 
 <!-- ===================== 3. INSTAGRAM-STYLE PRIVATE CHAT APP ===================== -->
 <section id="chatApp" class="hidden theme-pink">
+  <canvas id="chatEffectCanvas"></canvas>
+
   <!-- Header -->
   <header class="ig-header">
     <div class="ig-peer-info" onclick="openModal('settingsModal')">
@@ -1516,11 +1979,11 @@ html, body {
 
   <!-- Bottom Input Bar -->
   <footer class="ig-input-bar">
-    <!-- Normal Input Pill -->
     <div class="ig-pill-box" id="normalInputBox">
-      <button class="ig-cam-btn" title="Send HD Photo" onclick="document.getElementById('photoInput').click()">📷</button>
-      <input type="file" id="photoInput" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)">
+      <button class="ig-cam-btn" title="Send HD Photo or Video" onclick="document.getElementById('mediaInput').click()">📷</button>
+      <input type="file" id="mediaInput" accept="image/*,video/*" class="hidden" onchange="handleMediaUpload(event)">
       <input type="text" id="msgInput" placeholder="Message..." autocomplete="off">
+      <button class="ig-action-mini" id="effectBtn" title="Special Message Effects" onclick="openEffectsTray()">✨</button>
       <button class="ig-action-mini" id="micBtn" title="Voice Note" onclick="startVoiceRecording()">🎙️</button>
       <button class="ig-action-mini" id="quickHeartBtn" title="Send Heart" onclick="sendQuickHeart()">❤️</button>
       <button class="ig-send-text-btn hidden" id="sendTextBtn" onclick="sendTextMessage()">Send</button>
@@ -1541,7 +2004,50 @@ html, body {
 </section>
 
 <!-- ===================== CUSTOM MODALS ===================== -->
-<!-- Message Action Sheet (React, Reply, Edit, Copy, Unsend) -->
+<!-- Instagram Special Message Effects Modal -->
+<div class="modal-backdrop hidden" id="effectsModal" onclick="closeModalOnBg(event,'effectsModal')">
+  <div class="modal-sheet">
+    <div class="sheet-title">✨ Send With Special Effect</div>
+    <input type="text" id="effectMsgInput" class="ig-input" placeholder="Apna special message likho..." style="margin-bottom:14px;">
+    <div class="effects-grid">
+      <button class="effect-pick-btn" style="background:linear-gradient(135deg,#ff5e94,#ff2a6d);" onclick="sendWithEffect('love')">
+        <span>💖 Love Hearts</span>
+        <span class="effect-preview-txt">Floating hearts burst</span>
+      </button>
+      <button class="effect-pick-btn" style="background:linear-gradient(135deg,#ff4d88,#ff8fb1);" onclick="sendWithEffect('gift')">
+        <span>🎁 Gift Wrap</span>
+        <span class="effect-preview-txt">Tap to unwrap</span>
+      </button>
+      <button class="effect-pick-btn" style="background:linear-gradient(135deg,#ff7b00,#ff2e00);" onclick="sendWithEffect('fire')">
+        <span>🔥 Fire Flame</span>
+        <span class="effect-preview-txt">Glowing flame sparks</span>
+      </button>
+      <button class="effect-pick-btn" style="background:linear-gradient(135deg,#2563eb,#7c3aed);" onclick="sendWithEffect('crackle')">
+        <span>⚡ Crackling</span>
+        <span class="effect-preview-txt">Electric crackle spark</span>
+      </button>
+      <button class="effect-pick-btn" style="background:linear-gradient(135deg,#ec4899,#3b82f6);" onclick="sendWithEffect('confetti')">
+        <span>🎉 Celebration</span>
+        <span class="effect-preview-txt">Colorful confetti pop</span>
+      </button>
+      <button class="effect-pick-btn" style="background:linear-gradient(135deg,#a855f7,#38bdf8);" onclick="sendWithEffect('magic')">
+        <span>✨ Magic Glow</span>
+        <span class="effect-preview-txt">Shimmering stars</span>
+      </button>
+      <button class="effect-pick-btn" style="background:linear-gradient(135deg,#f43f5e,#fb7185);" onclick="sendWithEffect('kiss')">
+        <span>😘 Flying Kiss</span>
+        <span class="effect-preview-txt">Sweet kiss shower</span>
+      </button>
+      <button class="effect-pick-btn" style="background:linear-gradient(135deg,#38bdf8,#c084fc);" onclick="sendWithEffect('butterfly')">
+        <span>🦋 Butterflies</span>
+        <span class="effect-preview-txt">Dreamy bloom</span>
+      </button>
+    </div>
+    <button class="sheet-btn" onclick="closeModal('effectsModal')" style="justify-content:center;color:var(--ig-sub);">Cancel</button>
+  </div>
+</div>
+
+<!-- Message Action Sheet (React, Reply, Edit, Copy, Delete for Me, Unsend) -->
 <div class="modal-backdrop hidden" id="msgActionModal" onclick="closeModalOnBg(event,'msgActionModal')">
   <div class="modal-sheet">
     <div class="react-strip">
@@ -1551,20 +2057,24 @@ html, body {
       <button class="react-btn" onclick="reactToMsg('😮')">😮</button>
       <button class="react-btn" onclick="reactToMsg('😢')">😢</button>
       <button class="react-btn" onclick="reactToMsg('🔥')">🔥</button>
+      <button class="react-btn" onclick="reactToMsg('😘')">😘</button>
     </div>
     <button class="sheet-btn" onclick="startReplySelected()">↩️ Reply</button>
     <button class="sheet-btn" id="actCopyBtn" onclick="copySelectedMsg()">📋 Copy Text</button>
-    <button class="sheet-btn" id="actEditBtn" onclick="openEditModal()">✏️ Edit Message</button>
+    <button class="sheet-btn" id="actEditBtn" onclick="openEditModal()">✏️ Edit Message / Caption</button>
+    <button class="sheet-btn" id="actReplaceMediaBtn" onclick="triggerReplaceMedia()">🔄 Replace Photo / Video</button>
+    <input type="file" id="replaceMediaInput" accept="image/*,video/*" class="hidden" onchange="handleReplaceMedia(event)">
+    <button class="sheet-btn danger" id="actDeleteMeBtn" onclick="deleteMsgForMe()">🧹 Delete for Me</button>
     <button class="sheet-btn danger" id="actUnsendBtn" onclick="confirmUnsend()">🗑️ Unsend for Everyone</button>
     <button class="sheet-btn" onclick="closeModal('msgActionModal')" style="justify-content:center;color:var(--ig-sub);margin-top:4px;">Cancel</button>
   </div>
 </div>
 
-<!-- Edit Message Modal -->
+<!-- Edit Message / Caption Modal -->
 <div class="modal-backdrop center hidden" id="editMsgModal" onclick="closeModalOnBg(event,'editMsgModal')">
   <div class="modal-sheet">
-    <div class="sheet-title">Edit Message</div>
-    <input type="text" id="editMsgInput" class="ig-input" style="margin-bottom:14px;">
+    <div class="sheet-title" id="editModalTitle">Edit Message</div>
+    <input type="text" id="editMsgInput" class="ig-input" placeholder="Type here..." style="margin-bottom:14px;">
     <div style="display:flex;gap:10px;">
       <button class="nav-btn nav-prev" style="flex:1" onclick="closeModal('editMsgModal')">Cancel</button>
       <button class="nav-btn nav-next" style="flex:1" onclick="saveEditedMessage()">Save</button>
@@ -1572,7 +2082,22 @@ html, body {
   </div>
 </div>
 
-<!-- Settings / Theme / Gallery / Profile Modal -->
+<!-- Nicknames Modal -->
+<div class="modal-backdrop center hidden" id="nicknameModal" onclick="closeModalOnBg(event,'nicknameModal')">
+  <div class="modal-sheet">
+    <div class="sheet-title">✏️ Change Nicknames</div>
+    <div style="font-size:12px;color:var(--ig-sub);margin-bottom:4px;">Monika's Nickname</div>
+    <input type="text" id="nickMonikaInput" class="ig-input" style="margin-bottom:12px;" placeholder="Betuu jiiii 🥰">
+    <div style="font-size:12px;color:var(--ig-sub);margin-bottom:4px;">Piyush's Nickname</div>
+    <input type="text" id="nickPiyushInput" class="ig-input" style="margin-bottom:16px;" placeholder="Piyush ❤️">
+    <div style="display:flex;gap:10px;">
+      <button class="nav-btn nav-prev" style="flex:1" onclick="closeModal('nicknameModal')">Cancel</button>
+      <button class="nav-btn nav-next" style="flex:1" onclick="saveNicknames()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Settings Modal (Privacy Controls are SECRETLY hidden behind 5 taps on version footer) -->
 <div class="modal-backdrop hidden" id="settingsModal" onclick="closeModalOnBg(event,'settingsModal')">
   <div class="modal-sheet">
     <div class="sheet-title">P &amp; M App Settings</div>
@@ -1584,17 +2109,85 @@ html, body {
       <button class="theme-opt" onclick="setChatTheme('lavender')">💜 Lavender</button>
       <button class="theme-opt" onclick="setChatTheme('dark')" style="grid-column:span 2;">🌙 Midnight Dark Mode</button>
     </div>
-    <button class="sheet-btn" onclick="openSharedGallery()">🖼️ Shared HD Photos Gallery</button>
+    <button class="sheet-btn" onclick="openNicknameModal()">🏷️ Change Nicknames</button>
+    <button class="sheet-btn" onclick="openSharedGallery()">🖼️ Shared HD Photos &amp; Videos</button>
     <button class="sheet-btn" onclick="document.getElementById('dpInput').click()">👤 Change My Profile Photo</button>
     <input type="file" id="dpInput" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)">
     <button class="sheet-btn danger" onclick="handleLogout()">🚪 Log Out</button>
+
+    <!-- Hidden Secret Trigger: Tap 5 times quickly to unlock Private Status & Seen Controls -->
+    <div class="secret-ver-footer" id="secretPrivacyTrigger" onclick="handleSecretTap()">P &amp; M Private • v2.0</div>
+  </div>
+</div>
+
+<!-- HIDDEN Secret Privacy & Notification Controls Modal -->
+<div class="modal-backdrop center hidden" id="privacyModal" onclick="closeModalOnBg(event,'privacyModal')">
+  <div class="modal-sheet">
+    <div class="sheet-title">🕵️ Secret Privacy &amp; Alerts</div>
+
+    <div class="priv-row">
+      <div>
+        <div class="priv-lbl">Show Online &amp; Data Status</div>
+        <div class="priv-sub">Active now / Data On status dikhega</div>
+      </div>
+      <label class="switch-toggle">
+        <input type="checkbox" id="privOnline" onchange="savePrivacySettings()">
+        <span class="slider-pill"></span>
+      </label>
+    </div>
+
+    <div class="priv-row">
+      <div>
+        <div class="priv-lbl">Show Last Seen Time</div>
+        <div class="priv-sub">Offline hone par last seen time dikhe</div>
+      </div>
+      <label class="switch-toggle">
+        <input type="checkbox" id="privLastSeen" onchange="savePrivacySettings()">
+        <span class="slider-pill"></span>
+      </label>
+    </div>
+
+    <div class="priv-row">
+      <div>
+        <div class="priv-lbl">Message Seen Receipts</div>
+        <div class="priv-sub">Off karne par agle ko "Seen" nahi dikhega</div>
+      </div>
+      <label class="switch-toggle">
+        <input type="checkbox" id="privSeen" onchange="savePrivacySettings()">
+        <span class="slider-pill"></span>
+      </label>
+    </div>
+
+    <div class="priv-row">
+      <div>
+        <div class="priv-lbl">Show Typing Indicator</div>
+        <div class="priv-sub">Type karte waqt "Typing..." dikhe</div>
+      </div>
+      <label class="switch-toggle">
+        <input type="checkbox" id="privTyping" onchange="savePrivacySettings()">
+        <span class="slider-pill"></span>
+      </label>
+    </div>
+
+    <div class="priv-row" style="border-bottom:none;">
+      <div>
+        <div class="priv-lbl">Notifications &amp; Alert Sound</div>
+        <div class="priv-sub">Naya message aane par alert &amp; chime</div>
+      </div>
+      <label class="switch-toggle">
+        <input type="checkbox" id="privNotify" onchange="savePrivacySettings(true)">
+        <span class="slider-pill"></span>
+      </label>
+    </div>
+
+    <button class="nav-btn nav-next" style="width:100%;margin-top:14px;" onclick="closeModal('privacyModal')">Done</button>
   </div>
 </div>
 
 <!-- Shared Gallery Modal -->
 <div class="modal-backdrop center hidden" id="galleryModal" onclick="closeModalOnBg(event,'galleryModal')">
   <div class="modal-sheet">
-    <div class="sheet-title">Our Shared Photos 📸</div>
+    <div class="sheet-title">Our Shared Media 📸</div>
     <div class="gallery-grid" id="sharedGalleryGrid"></div>
     <button class="sheet-btn" onclick="closeModal('galleryModal')" style="justify-content:center;margin-top:10px;">Close</button>
   </div>
@@ -1657,6 +2250,9 @@ firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const db = firebase.database();
 
+// Persistent Login until explicit Logout
+auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() => {});
+
 const PIYUSH_UID = "HPMiO3RjajQncJPJugVbeAMIyVP2";
 const MONIKA_UID = "mJzww4bY1uOYCvBzC5FoBdhvZXW2";
 const ALLOWED_UIDS = [PIYUSH_UID, MONIKA_UID];
@@ -1664,10 +2260,8 @@ const ALLOWED_UIDS = [PIYUSH_UID, MONIKA_UID];
 const CLOUDINARY_CLOUD = "ygsmcv6r";
 const CLOUDINARY_PRESET = "pm_media";
 
-// Background photos in same folder (upload Monika's 6 photos as bg1.jpg to bg6.jpg)
 const BG_PHOTOS = ["bg1.jpg", "bg2.jpg", "bg3.jpg", "bg4.jpg", "bg5.jpg", "bg6.jpg"];
 
-// WebRTC ICE Servers (STUN included; you can add Metered TURN credentials below later if needed)
 const ICE_SERVERS = {
   iceServers: [
     { urls: "stun:stun.l.google.com:19302" },
@@ -1755,11 +2349,16 @@ const YEARLY_THEMES = [
 ];
 
 /* =====================================================================
-   3. DATE CHECK & PORTAL ROUTING (DEC 21 TO DEC 27)
+   3. DATE CHECK, DAILY ONCE-ONLY FULL PORTAL & REFRESH ANIMATION
 ===================================================================== */
 const urlParams = new URLSearchParams(window.location.search);
 const nowDate = new Date();
 const activeYear = parseInt(urlParams.get("year")) || nowDate.getFullYear();
+
+function getTodayKey() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
 
 function isBirthdayWindow() {
   if (urlParams.get("bday") === "1") return true;
@@ -1768,24 +2367,88 @@ function isBirthdayWindow() {
 }
 
 const isBdayMode = isBirthdayWindow();
+const todayStorageKey = `pm_bday_seen_${getTodayKey()}`;
+const hasSeenFullBdayToday = urlParams.get("bday") === "1" ? false : (localStorage.getItem(todayStorageKey) === "1");
+
 let currentSlideIdx = 0;
 const TOTAL_SLIDES = 6;
 let currentUser = null;
 let peerUid = null;
+let nicknames = { [MONIKA_UID]: "Betuu jiiii 🥰", [PIYUSH_UID]: "Piyush ❤️" };
 let myName = "";
 let peerName = "";
 let messagesMap = {};
+let knownMsgIds = new Set();
+let initialMessagesLoaded = false;
 let selectedMsgId = null;
 let replyTarget = null;
 let lastTapTime = 0;
 let lastTapId = null;
 let appInitialized = false;
+let bootDone = false;
+
+// Privacy defaults
+let myPrivacy = { showOnline: true, showLastSeen: true, showSeen: true, showTyping: true, notifications: true };
+let peerPrivacy = { showOnline: true, showLastSeen: true, showSeen: true, showTyping: true };
+let peerStatusCache = null;
 
 function showToast(msg) {
   const box = document.getElementById("toastBox");
   box.textContent = msg;
   box.classList.add("show");
   setTimeout(() => box.classList.remove("show"), 2600);
+}
+
+/* Refresh Animation Overlay ("Happy Birthday my betuu") */
+let refreshOverlayTimer = null;
+let refreshConfettiAnimId = null;
+function showRefreshBdayAnimation() {
+  const ov = document.getElementById("bdayRefreshOverlay");
+  ov.classList.remove("hidden");
+  startRefreshConfetti();
+  clearTimeout(refreshOverlayTimer);
+  refreshOverlayTimer = setTimeout(dismissRefreshBday, 4200);
+}
+
+function dismissRefreshBday() {
+  clearTimeout(refreshOverlayTimer);
+  if (refreshConfettiAnimId) cancelAnimationFrame(refreshConfettiAnimId);
+  document.getElementById("bdayRefreshOverlay").classList.add("hidden");
+}
+
+function startRefreshConfetti() {
+  const canvas = document.getElementById("refreshConfettiCanvas");
+  const ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const items = Array.from({ length: 55 }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height - canvas.height * 0.3,
+    vy: 1.5 + Math.random() * 2.5,
+    vx: (Math.random() - 0.5) * 1.4,
+    size: 10 + Math.random() * 14,
+    sym: ["♥", "✦", "✿", "★", "🎉"][Math.floor(Math.random() * 5)],
+    color: ["#ff3b73", "#ff8c42", "#e040fb", "#38bdf8", "#22c55e", "#facc15"][Math.floor(Math.random() * 6)],
+    rot: Math.random() * Math.PI * 2
+  }));
+  function loop() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    items.forEach(p => {
+      p.y += p.vy;
+      p.x += p.vx;
+      p.rot += 0.03;
+      if (p.y > canvas.height + 20) { p.y = -20; p.x = Math.random() * canvas.width; }
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      ctx.font = `${p.size}px serif`;
+      ctx.fillText(p.sym, -p.size / 2, p.size / 2);
+      ctx.restore();
+    });
+    refreshConfettiAnimId = requestAnimationFrame(loop);
+  }
+  loop();
 }
 
 function applyYearlyBirthdayTheme() {
@@ -1809,10 +2472,16 @@ function applyYearlyBirthdayTheme() {
   startParticles(t.particleType, t.particleColors);
   initBgSlideshow();
   updateBirthdayTimers();
+}
+
+let bdayTimersStarted = false;
+function ensureBdayTimers() {
+  if (bdayTimersStarted) return;
+  bdayTimersStarted = true;
+  updateBirthdayTimers();
   setInterval(updateBirthdayTimers, 1000);
 }
 
-/* Soft Background Photos Preloader */
 let bgTimer = null;
 function initBgSlideshow() {
   const layer = document.getElementById("bgPhotoLayer");
@@ -1841,7 +2510,6 @@ function initBgSlideshow() {
   }, 5000);
 }
 
-/* Live Timers: Birthday Countdown + Since 23 Sept 2021 */
 function updateBirthdayTimers() {
   const now = new Date();
   const isTodayBday = now.getMonth() === 11 && now.getDate() === 27;
@@ -1869,7 +2537,6 @@ function updateBirthdayTimers() {
     }
   }
 
-  // Since 23 September 2021
   const firstTalk = new Date(2021, 8, 23, 0, 0, 0);
   const loveDiff = Math.max(0, now - firstTalk);
   const totalDays = Math.floor(loveDiff / (1000 * 60 * 60 * 24));
@@ -1892,11 +2559,8 @@ function startMusic() {
   if (musicPlaying) return;
   musicPlaying = true;
   document.getElementById("musicToggleBtn").textContent = "🔊 Music On";
-
   const mp3 = document.getElementById("customBgmAudio");
-  mp3.play().then(() => {
-    useCustomMp3 = true;
-  }).catch(() => {
+  mp3.play().then(() => { useCustomMp3 = true; }).catch(() => {
     useCustomMp3 = false;
     startBuiltInMelody();
   });
@@ -1938,8 +2602,7 @@ function startBuiltInMelody() {
 function stopMusic() {
   musicPlaying = false;
   document.getElementById("musicToggleBtn").textContent = "🔇 Music";
-  const mp3 = document.getElementById("customBgmAudio");
-  mp3.pause();
+  document.getElementById("customBgmAudio").pause();
   if (melodyInterval) clearInterval(melodyInterval);
 }
 
@@ -1952,6 +2615,7 @@ function cutRibbon() {
   const rb = document.getElementById("ribbonBox");
   if (rb.classList.contains("cut")) return;
   rb.classList.add("cut");
+  localStorage.setItem(todayStorageKey, "1");
   startMusic();
   burstConfetti();
   showToast("🎉 Portal Opened by Betuu Jiiii!");
@@ -1982,15 +2646,12 @@ function renderSlide() {
 
   document.getElementById("prevSlideBtn").classList.toggle("hidden", currentSlideIdx === 0);
   const nextBtn = document.getElementById("nextSlideBtn");
-  if (currentSlideIdx === TOTAL_SLIDES - 1) {
-    nextBtn.textContent = "Open Our Private App 🔐 →";
-  } else {
-    nextBtn.textContent = "Next →";
-  }
+  nextBtn.textContent = currentSlideIdx === TOTAL_SLIDES - 1 ? "Open Our Private App 🔐 →" : "Next →";
 }
 
 function changeSlide(dir) {
   if (currentSlideIdx === TOTAL_SLIDES - 1 && dir === 1) {
+    localStorage.setItem(todayStorageKey, "1");
     stopMusic();
     document.getElementById("birthdayPortal").classList.add("hidden");
     enterPrivateAppFlow();
@@ -2007,10 +2668,11 @@ function replayBirthday() {
   document.getElementById("slidesStage").classList.add("hidden");
   document.getElementById("ribbonBox").classList.remove("cut");
   applyYearlyBirthdayTheme();
+  ensureBdayTimers();
 }
 
 /* =====================================================================
-   5. CANVAS PARTICLES + CONFETTI BURST
+   5. CANVAS PARTICLES + CONFETTI BURST (PORTAL + CHAT EFFECTS)
 ===================================================================== */
 let particles = [];
 let confettiPieces = [];
@@ -2019,10 +2681,7 @@ let particleAnimId = null;
 function startParticles(type, colors) {
   const canvas = document.getElementById("particleCanvas");
   const ctx = canvas.getContext("2d");
-  const resize = () => {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-  };
+  const resize = () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; };
   resize();
   window.addEventListener("resize", resize);
 
@@ -2040,7 +2699,6 @@ function startParticles(type, colors) {
   if (particleAnimId) cancelAnimationFrame(particleAnimId);
   function draw() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-
     particles.forEach(p => {
       p.y += type === "hearts" || type === "bubbles" ? -p.speedY : p.speedY;
       p.x += p.speedX + Math.sin(p.y * 0.02) * 0.35;
@@ -2053,38 +2711,19 @@ function startParticles(type, colors) {
       ctx.fillStyle = p.color;
       ctx.translate(p.x, p.y);
       ctx.rotate(p.rot);
-
-      if (type === "hearts") {
-        ctx.font = `${p.size + 6}px serif`;
-        ctx.fillText("♥", -p.size / 2, p.size / 2);
-      } else if (type === "sparkles") {
-        ctx.font = `${p.size + 6}px serif`;
-        ctx.fillText("✦", -p.size / 2, p.size / 2);
-      } else if (type === "petals") {
-        ctx.beginPath();
-        ctx.ellipse(0, 0, p.size * 0.7, p.size * 0.4, 0, 0, Math.PI * 2);
-        ctx.fill();
-      } else {
-        ctx.beginPath();
-        ctx.arc(0, 0, p.size * 0.45, 0, Math.PI * 2);
-        ctx.fill();
-      }
+      if (type === "hearts") { ctx.font = `${p.size + 6}px serif`; ctx.fillText("♥", -p.size / 2, p.size / 2); }
+      else if (type === "sparkles") { ctx.font = `${p.size + 6}px serif`; ctx.fillText("✦", -p.size / 2, p.size / 2); }
+      else if (type === "petals") { ctx.beginPath(); ctx.ellipse(0, 0, p.size * 0.7, p.size * 0.4, 0, 0, Math.PI * 2); ctx.fill(); }
+      else { ctx.beginPath(); ctx.arc(0, 0, p.size * 0.45, 0, Math.PI * 2); ctx.fill(); }
       ctx.restore();
     });
 
     confettiPieces = confettiPieces.filter(c => c.life > 0);
     confettiPieces.forEach(c => {
-      c.x += c.vx;
-      c.y += c.vy;
-      c.vy += 0.14;
-      c.life--;
-      ctx.save();
-      ctx.globalAlpha = c.life / 85;
-      ctx.fillStyle = c.color;
-      ctx.fillRect(c.x, c.y, c.size, c.size * 0.6);
-      ctx.restore();
+      c.x += c.vx; c.y += c.vy; c.vy += 0.14; c.life--;
+      ctx.save(); ctx.globalAlpha = c.life / 85; ctx.fillStyle = c.color;
+      ctx.fillRect(c.x, c.y, c.size, c.size * 0.6); ctx.restore();
     });
-
     particleAnimId = requestAnimationFrame(draw);
   }
   draw();
@@ -2092,24 +2731,71 @@ function startParticles(type, colors) {
 
 function burstConfetti() {
   const colors = ["#ff4d79", "#38bdf8", "#fbbf24", "#a855f7", "#22c55e", "#f43f5e"];
-  const cx = window.innerWidth / 2;
-  const cy = window.innerHeight / 2;
+  const cx = window.innerWidth / 2, cy = window.innerHeight / 2;
   for (let i = 0; i < 65; i++) {
-    const angle = Math.random() * Math.PI * 2;
-    const speed = 3 + Math.random() * 8;
+    const angle = Math.random() * Math.PI * 2, speed = 3 + Math.random() * 8;
     confettiPieces.push({
-      x: cx, y: cy,
-      vx: Math.cos(angle) * speed,
-      vy: Math.sin(angle) * speed - 3,
-      size: 6 + Math.random() * 6,
-      color: colors[Math.floor(Math.random() * colors.length)],
-      life: 65 + Math.random() * 25
+      x: cx, y: cy, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 3,
+      size: 6 + Math.random() * 6, color: colors[Math.floor(Math.random() * colors.length)], life: 65 + Math.random() * 25
     });
   }
 }
 
+/* Fullscreen Chat Effect Burst (Love, Fire, Crackle, Confetti, Gift, Magic, Kiss, Butterfly) */
+let chatEffectAnimId = null;
+function triggerChatEffect(effect) {
+  const canvas = document.getElementById("chatEffectCanvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const symbolsMap = {
+    love: ["❤️", "💖", "💕", "🥰"],
+    fire: ["🔥", "💥", "✨"],
+    crackle: ["⚡", "✨", "💙", "💜"],
+    confetti: ["🎉", "🎊", "✨", "🎈"],
+    gift: ["🎁", "🎉", "💖", "✨"],
+    magic: ["✨", "🌟", "💫", "⭐"],
+    kiss: ["😘", "💋", "❤️", "💖"],
+    butterfly: ["🦋", "🌸", "✨", "💜"]
+  };
+  const syms = symbolsMap[effect] || ["✨", "❤️"];
+  const items = Array.from({ length: 38 }, () => ({
+    x: canvas.width * (0.15 + Math.random() * 0.7),
+    y: effect === "fire" || effect === "love" || effect === "kiss" ? canvas.height + Math.random() * 60 : canvas.height * 0.45,
+    vx: (Math.random() - 0.5) * (effect === "crackle" ? 12 : 7),
+    vy: effect === "fire" || effect === "love" || effect === "kiss" ? -(4 + Math.random() * 6) : (Math.random() - 0.75) * 11,
+    size: 18 + Math.random() * 18,
+    sym: syms[Math.floor(Math.random() * syms.length)],
+    life: 65 + Math.random() * 30
+  }));
+
+  if (chatEffectAnimId) cancelAnimationFrame(chatEffectAnimId);
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    let alive = false;
+    items.forEach(p => {
+      if (p.life <= 0) return;
+      alive = true;
+      p.x += p.vx;
+      p.y += p.vy;
+      if (effect === "confetti" || effect === "gift") p.vy += 0.18;
+      p.life--;
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, p.life / 35);
+      ctx.font = `${p.size}px serif`;
+      ctx.fillText(p.sym, p.x, p.y);
+      ctx.restore();
+    });
+    if (alive) chatEffectAnimId = requestAnimationFrame(animate);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  animate();
+}
+
 /* =====================================================================
-   6. AUTHENTICATION & STRICT PRIVACY GUARD
+   6. PERSISTENT AUTHENTICATION & BOOT ROUTING
 ===================================================================== */
 function enterPrivateAppFlow() {
   if (currentUser && ALLOWED_UIDS.includes(currentUser.uid)) {
@@ -2117,6 +2803,7 @@ function enterPrivateAppFlow() {
     document.getElementById("chatApp").classList.remove("hidden");
     if (!appInitialized) initPrivateChatApp();
   } else {
+    document.getElementById("chatApp").classList.add("hidden");
     document.getElementById("loginScreen").classList.remove("hidden");
   }
 }
@@ -2134,6 +2821,7 @@ async function handleLogin(e) {
   btn.disabled = true;
   btn.textContent = "Checking...";
   try {
+    await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
     const cred = await auth.signInWithEmailAndPassword(rawUser, pass);
     if (!ALLOWED_UIDS.includes(cred.user.uid)) {
       await auth.signOut();
@@ -2151,7 +2839,7 @@ async function handleLogout() {
   closeModal("settingsModal");
   if (currentUser) {
     await db.ref(`status/${currentUser.uid}`).set({
-      online: false, typing: false, lastSeen: firebase.database.ServerValue.TIMESTAMP
+      state: "offline", typing: false, lastSeen: firebase.database.ServerValue.TIMESTAMP
     }).catch(() => {});
   }
   await auth.signOut();
@@ -2162,73 +2850,158 @@ auth.onAuthStateChanged((user) => {
   if (user && ALLOWED_UIDS.includes(user.uid)) {
     currentUser = user;
     peerUid = user.uid === PIYUSH_UID ? MONIKA_UID : PIYUSH_UID;
-    myName = user.uid === PIYUSH_UID ? "Piyush" : "Betuu jiiii 🥰";
-    peerName = user.uid === PIYUSH_UID ? "Betuu jiiii 🥰" : "Piyush ❤️";
-
-    if (document.getElementById("birthdayPortal").classList.contains("hidden")) {
-      document.getElementById("loginScreen").classList.add("hidden");
-      document.getElementById("chatApp").classList.remove("hidden");
-      if (!appInitialized) initPrivateChatApp();
-    }
+    refreshNicknameLabels();
   } else {
     if (user) auth.signOut();
     currentUser = null;
-    if (document.getElementById("birthdayPortal").classList.contains("hidden")) {
-      document.getElementById("chatApp").classList.add("hidden");
-      document.getElementById("loginScreen").classList.remove("hidden");
-    }
   }
-});
 
-/* Initial Boot */
-window.addEventListener("DOMContentLoaded", () => {
-  if (isBdayMode) {
-    document.getElementById("birthdayPortal").classList.remove("hidden");
-    document.getElementById("replayBdayBtn").classList.remove("hidden");
-    applyYearlyBirthdayTheme();
-  } else {
+  // First boot routing after Firebase restores saved login
+  if (!bootDone) {
+    bootDone = true;
+    document.getElementById("bootSplash").classList.add("hidden");
+
+    if (isBdayMode) {
+      document.getElementById("replayBdayBtn").classList.remove("hidden");
+      if (!hasSeenFullBdayToday) {
+        // First time today (Dec 21-27): Full Ribbon Cutting + 6 Slides
+        document.getElementById("birthdayPortal").classList.remove("hidden");
+        applyYearlyBirthdayTheme();
+        ensureBdayTimers();
+      } else {
+        // Refreshed / 2nd+ time today: Direct App + Colorful "Happy Birthday my betuu" Animation
+        enterPrivateAppFlow();
+        showRefreshBdayAnimation();
+      }
+    } else {
+      // Other days (Dec 28 - Dec 20): Direct Private App
+      enterPrivateAppFlow();
+    }
+    return;
+  }
+
+  // Subsequent login/logout changes
+  if (document.getElementById("birthdayPortal").classList.contains("hidden")) {
     enterPrivateAppFlow();
   }
 });
 
 /* =====================================================================
-   7. PRIVATE INSTAGRAM-STYLE CHAT ENGINE
+   7. PRIVATE INSTAGRAM-STYLE CHAT ENGINE + PRESENCE + PRIVACY
 ===================================================================== */
-function initPrivateChatApp() {
-  appInitialized = true;
+function refreshNicknameLabels() {
+  if (!currentUser) return;
+  myName = nicknames[currentUser.uid] || (currentUser.uid === PIYUSH_UID ? "Piyush ❤️" : "Betuu jiiii 🥰");
+  peerName = nicknames[peerUid] || (peerUid === MONIKA_UID ? "Betuu jiiii 🥰" : "Piyush ❤️");
   document.getElementById("peerNameDisplay").textContent = peerName;
   document.getElementById("introPeerName").textContent = peerName;
+  document.getElementById("callPeerTitle").textContent = peerName;
+}
 
-  // Presence & Online Status
+function pushMyPresence(stateVal) {
+  if (!currentUser) return;
+  db.ref(`status/${currentUser.uid}`).update({
+    state: stateVal,
+    lastSeen: firebase.database.ServerValue.TIMESTAMP
+  }).catch(() => {});
+}
+
+function renderPeerStatus() {
+  const st = peerStatusCache;
+  const dot = document.getElementById("peerOnlineDot");
+  const lbl = document.getElementById("peerStatusDisplay");
+  const typ = document.getElementById("typingIndicator");
+
+  dot.classList.remove("active", "bg-data");
+  typ.classList.remove("show");
+
+  if (!st) {
+    lbl.textContent = "Offline";
+    return;
+  }
+
+  const canShowOnline = peerPrivacy.showOnline !== false;
+  const canShowLastSeen = peerPrivacy.showLastSeen !== false;
+  const canShowTyping = peerPrivacy.showTyping !== false;
+
+  if (st.state === "online" && canShowOnline) {
+    dot.classList.add("active");
+    if (st.typing && canShowTyping) {
+      lbl.textContent = "Typing...";
+      typ.classList.add("show");
+      scrollToBottom();
+    } else {
+      lbl.textContent = "Active now";
+    }
+  } else if (st.state === "background" && canShowOnline) {
+    dot.classList.add("bg-data");
+    lbl.textContent = "Data On • Not in App";
+  } else {
+    if (canShowLastSeen && st.lastSeen) {
+      lbl.textContent = "Last seen " + formatShortTime(st.lastSeen);
+    } else {
+      lbl.textContent = canShowOnline ? "Offline" : "";
+    }
+  }
+}
+
+function initPrivateChatApp() {
+  appInitialized = true;
+  refreshNicknameLabels();
+
+  // Sync Nicknames
+  db.ref("settings/nicknames").on("value", (snap) => {
+    const val = snap.val();
+    if (val) {
+      if (val[MONIKA_UID]) nicknames[MONIKA_UID] = val[MONIKA_UID];
+      if (val[PIYUSH_UID]) nicknames[PIYUSH_UID] = val[PIYUSH_UID];
+      refreshNicknameLabels();
+    }
+  });
+
+  // Sync My Privacy Settings
+  db.ref(`privacy/${currentUser.uid}`).on("value", (snap) => {
+    const val = snap.val();
+    if (val) myPrivacy = { ...myPrivacy, ...val };
+    syncPrivacyCheckboxes();
+  });
+
+  // Sync Peer Privacy Settings
+  db.ref(`privacy/${peerUid}`).on("value", (snap) => {
+    const val = snap.val();
+    peerPrivacy = val ? { showOnline: true, showLastSeen: true, showSeen: true, showTyping: true, ...val } : { showOnline: true, showLastSeen: true, showSeen: true, showTyping: true };
+    renderPeerStatus();
+  });
+
+  // Presence: Online vs Data-On (Background) vs Offline
   const myStatusRef = db.ref(`status/${currentUser.uid}`);
   db.ref(".info/connected").on("value", (snap) => {
     if (snap.val() === true) {
       myStatusRef.onDisconnect().set({
-        online: false, typing: false, lastSeen: firebase.database.ServerValue.TIMESTAMP
+        state: "offline", typing: false, lastSeen: firebase.database.ServerValue.TIMESTAMP
       });
+      const curState = document.visibilityState === "visible" ? "online" : "background";
       myStatusRef.set({
-        online: true, typing: false, lastSeen: firebase.database.ServerValue.TIMESTAMP
+        state: curState, typing: false, lastSeen: firebase.database.ServerValue.TIMESTAMP
       });
     }
   });
 
-  // Listen to Peer Status & Typing
-  db.ref(`status/${peerUid}`).on("value", (snap) => {
-    const st = snap.val();
-    const dot = document.getElementById("peerOnlineDot");
-    const lbl = document.getElementById("peerStatusDisplay");
-    const typ = document.getElementById("typingIndicator");
-    if (!st) return;
-    if (st.online) {
-      dot.classList.add("active");
-      lbl.textContent = st.typing ? "Typing..." : "Active now";
-      typ.classList.toggle("show", !!st.typing);
-      if (st.typing) scrollToBottom();
+  document.addEventListener("visibilitychange", () => {
+    if (!currentUser) return;
+    if (document.visibilityState === "visible") {
+      pushMyPresence("online");
+      markVisibleMessagesSeen();
     } else {
-      dot.classList.remove("active");
-      typ.classList.remove("show");
-      lbl.textContent = st.lastSeen ? "Active " + formatShortTime(st.lastSeen) : "Offline";
+      db.ref(`status/${currentUser.uid}/typing`).set(false);
+      pushMyPresence("background");
     }
+  });
+
+  // Listen to Peer Status
+  db.ref(`status/${peerUid}`).on("value", (snap) => {
+    peerStatusCache = snap.val();
+    renderPeerStatus();
   });
 
   // Listen to Peer Profile Avatar
@@ -2246,7 +3019,7 @@ function initPrivateChatApp() {
     }
   });
 
-  // Sync Shared Chat Theme safely without breaking hidden state
+  // Sync Shared Chat Theme
   db.ref("settings/chatTheme").on("value", (snap) => {
     const theme = snap.val() || "pink";
     const app = document.getElementById("chatApp");
@@ -2255,8 +3028,26 @@ function initPrivateChatApp() {
   });
 
   // Listen to Messages in Real-Time
-  db.ref("messages").limitToLast(200).on("value", (snap) => {
-    messagesMap = snap.val() || {};
+  db.ref("messages").limitToLast(250).on("value", (snap) => {
+    const newData = snap.val() || {};
+    if (initialMessagesLoaded) {
+      Object.entries(newData).forEach(([id, m]) => {
+        if (!knownMsgIds.has(id)) {
+          knownMsgIds.add(id);
+          // New incoming message: notify + play special effect if any
+          if (m.sender !== currentUser.uid) {
+            handleIncomingNotification(m);
+          }
+          if (m.effect && m.effect !== "gift") {
+            triggerChatEffect(m.effect);
+          }
+        }
+      });
+    } else {
+      Object.keys(newData).forEach(id => knownMsgIds.add(id));
+      initialMessagesLoaded = true;
+    }
+    messagesMap = newData;
     renderAllMessages();
   });
 
@@ -2269,11 +3060,13 @@ function initPrivateChatApp() {
     document.getElementById("quickHeartBtn").classList.toggle("hidden", hasText);
     document.getElementById("micBtn").classList.toggle("hidden", hasText);
 
-    db.ref(`status/${currentUser.uid}/typing`).set(hasText);
-    clearTimeout(typingTimeout);
-    typingTimeout = setTimeout(() => {
-      db.ref(`status/${currentUser.uid}/typing`).set(false);
-    }, 2000);
+    if (myPrivacy.showTyping !== false) {
+      db.ref(`status/${currentUser.uid}/typing`).set(hasText);
+      clearTimeout(typingTimeout);
+      typingTimeout = setTimeout(() => {
+        db.ref(`status/${currentUser.uid}/typing`).set(false);
+      }, 2000);
+    }
   });
 
   msgInput.addEventListener("keydown", (e) => {
@@ -2283,8 +3076,43 @@ function initPrivateChatApp() {
     }
   });
 
-  // Listen for Incoming Audio/Video Calls
   listenForCalls();
+}
+
+function playMsgChime() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = "sine";
+    o.frequency.setValueAtTime(780, ctx.currentTime);
+    o.frequency.exponentialRampToValueAtTime(1040, ctx.currentTime + 0.12);
+    g.gain.setValueAtTime(0.06, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(); o.stop(ctx.currentTime + 0.24);
+  } catch (e) {}
+}
+
+function handleIncomingNotification(m) {
+  if (myPrivacy.notifications === false) return;
+  playMsgChime();
+  if (document.visibilityState !== "visible" && "Notification" in window && Notification.permission === "granted") {
+    const body = m.type === "text" ? (m.effect === "gift" ? "🎁 Sent a gift message!" : m.text)
+               : (m.type === "image" ? "📷 Sent a photo"
+               : (m.type === "video" ? "🎬 Sent a video"
+               : (m.type === "audio" ? "🎙️ Sent a voice note" : "📞 Call update")));
+    new Notification(peerName, { body });
+  }
+}
+
+function markVisibleMessagesSeen() {
+  if (!currentUser || myPrivacy.showSeen === false) return;
+  Object.entries(messagesMap).forEach(([id, m]) => {
+    if (m.sender !== currentUser.uid && !m.seen) {
+      db.ref(`messages/${id}/seen`).set(true);
+    }
+  });
 }
 
 function renderAllMessages() {
@@ -2297,8 +3125,15 @@ function renderAllMessages() {
   let lastDateStr = "";
 
   entries.forEach(([id, m]) => {
-    if (m.sender !== currentUser.uid && !m.seen) {
-      db.ref(`messages/${id}/seen`).set(true);
+    // Skip messages deleted by current user
+    if (m.deletedFor && m.deletedFor[currentUser.uid]) return;
+
+    // Mark delivered / seen
+    if (m.sender !== currentUser.uid) {
+      if (!m.delivered) db.ref(`messages/${id}/delivered`).set(true);
+      if (!m.seen && document.visibilityState === "visible" && myPrivacy.showSeen !== false) {
+        db.ref(`messages/${id}/seen`).set(true);
+      }
     }
 
     const dStr = new Date(m.timestamp || Date.now()).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
@@ -2314,6 +3149,41 @@ function renderAllMessages() {
     const row = document.createElement("div");
     row.className = `msg-row ${isMe ? "me" : "other"}`;
 
+    // Swipe-to-Reply visual arrow
+    const swipeHint = document.createElement("span");
+    swipeHint.className = "swipe-reply-hint";
+    swipeHint.textContent = "↩️";
+    row.appendChild(swipeHint);
+
+    // Attach smooth Swipe-to-Reply gesture to ALL message types
+    attachSwipeToReply(row, id);
+
+    // Call Log Card inside Chat
+    if (m.type === "call") {
+      const card = document.createElement("div");
+      card.className = "call-log-bubble";
+      const isMissed = m.callStatus === "missed" || m.callStatus === "declined";
+      const icon = m.callType === "video" ? "📹" : "📞";
+      const label = m.callStatus === "completed"
+        ? `${m.callType === "video" ? "Video" : "Audio"} call • ${formatSec(m.duration || 0)}`
+        : (m.callStatus === "declined" ? `Declined ${m.callType} call` : `Missed ${m.callType} call`);
+      card.innerHTML = `
+        <div class="call-log-icon ${isMissed ? "missed" : ""}">${icon}</div>
+        <div>
+          <div class="call-log-title">${label}</div>
+          <div class="call-log-sub">Tap to call back</div>
+        </div>`;
+      card.onclick = () => startCall(m.callType || "audio");
+      row.appendChild(card);
+
+      const meta = document.createElement("div");
+      meta.className = "msg-meta";
+      meta.textContent = new Date(m.timestamp || Date.now()).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
+      row.appendChild(meta);
+      list.appendChild(row);
+      return;
+    }
+
     if (m.replyTo && m.replyTo.text) {
       const q = document.createElement("div");
       q.className = "msg-reply-quote";
@@ -2321,8 +3191,12 @@ function renderAllMessages() {
       row.appendChild(q);
     }
 
+    const wrap = document.createElement("div");
+    wrap.className = "msg-bubble-wrap";
+
     const bubble = document.createElement("div");
-    bubble.className = "msg-bubble" + (m.type === "image" ? " media-bubble" : "");
+    const isMedia = m.type === "image" || m.type === "video";
+    bubble.className = "msg-bubble" + (isMedia ? " media-bubble" : "");
 
     if (m.type === "image") {
       const img = document.createElement("img");
@@ -2331,6 +3205,27 @@ function renderAllMessages() {
       img.loading = "lazy";
       img.onclick = (e) => { e.stopPropagation(); openLightbox(m.mediaUrl); };
       bubble.appendChild(img);
+      if (m.caption) {
+        const cap = document.createElement("div");
+        cap.className = "msg-caption";
+        cap.textContent = m.caption;
+        bubble.appendChild(cap);
+      }
+    } else if (m.type === "video") {
+      const vid = document.createElement("video");
+      vid.src = m.mediaUrl;
+      vid.className = "msg-video";
+      vid.controls = true;
+      vid.playsInline = true;
+      vid.preload = "metadata";
+      vid.onclick = (e) => e.stopPropagation();
+      bubble.appendChild(vid);
+      if (m.caption) {
+        const cap = document.createElement("div");
+        cap.className = "msg-caption";
+        cap.textContent = m.caption;
+        bubble.appendChild(cap);
+      }
     } else if (m.type === "audio") {
       bubble.innerHTML = `
         <div class="voice-player">
@@ -2341,10 +3236,39 @@ function renderAllMessages() {
           <span class="voice-dur">${formatSec(m.duration || 0)}</span>
         </div>`;
     } else {
-      bubble.textContent = m.text || "";
+      // Text message (with optional Special Effects!)
+      if (m.effect === "gift" && !m.unwrapped) {
+        bubble.classList.add("effect-gift-wrapped");
+        bubble.innerHTML = `<span class="gift-ribbon-v"></span>🎁 Tap to unwrap gift`;
+        bubble.dataset.wrappedGift = "1";
+      } else {
+        if (m.effect && m.effect !== "gift") {
+          bubble.classList.add(`effect-${m.effect}`);
+        } else if (m.effect === "gift" && m.unwrapped) {
+          bubble.classList.add("effect-confetti");
+        }
+        bubble.textContent = m.text || "";
+      }
     }
 
+    // Unified Tap / Double-Tap / Long-Press handler for ALL messages
+    let pressTimer = null;
+    bubble.addEventListener("touchstart", () => {
+      pressTimer = setTimeout(() => {
+        navigator.vibrate?.(18);
+        openMsgActions(id);
+        pressTimer = null;
+      }, 450);
+    }, { passive: true });
+    bubble.addEventListener("touchend", () => { if (pressTimer) clearTimeout(pressTimer); });
+    bubble.addEventListener("touchmove", () => { if (pressTimer) clearTimeout(pressTimer); });
+
     bubble.onclick = () => {
+      if (bubble.dataset.wrappedGift === "1") {
+        db.ref(`messages/${id}/unwrapped`).set(true);
+        triggerChatEffect("gift");
+        return;
+      }
       const now = Date.now();
       if (lastTapId === id && now - lastTapTime < 320) {
         selectedMsgId = id;
@@ -2355,14 +3279,25 @@ function renderAllMessages() {
         lastTapTime = now;
         setTimeout(() => {
           if (lastTapId === id) {
-            openMsgActions(id);
+            if (m.effect) triggerChatEffect(m.effect);
+            else openMsgActions(id);
             lastTapId = null;
           }
         }, 330);
       }
     };
-    row.appendChild(bubble);
 
+    const moreBtn = document.createElement("button");
+    moreBtn.className = "msg-mini-more";
+    moreBtn.innerHTML = "⋯";
+    moreBtn.title = "React / Reply / Options";
+    moreBtn.onclick = (e) => { e.stopPropagation(); openMsgActions(id); };
+
+    wrap.appendChild(bubble);
+    wrap.appendChild(moreBtn);
+    row.appendChild(wrap);
+
+    // Reactions Pill
     if (m.reactions) {
       const emojis = Object.values(m.reactions).filter(Boolean);
       if (emojis.length) {
@@ -2373,10 +3308,17 @@ function renderAllMessages() {
       }
     }
 
+    // Meta: Edited + Time + Sent/Delivered/Seen
     const meta = document.createElement("div");
     meta.className = "msg-meta";
     const timeStr = new Date(m.timestamp || Date.now()).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
-    meta.textContent = `${m.edited ? "Edited • " : ""}${timeStr}${isMe ? (m.seen ? " • Seen" : " • Sent") : ""}`;
+    let statusHtml = "";
+    if (isMe) {
+      if (m.seen) statusHtml = ` • <span class="tick-seen">Seen ✓✓</span>`;
+      else if (m.delivered) statusHtml = ` • Delivered ✓✓`;
+      else statusHtml = ` • Sent ✓`;
+    }
+    meta.innerHTML = `${m.edited ? "Edited • " : ""}${timeStr}${statusHtml}`;
     row.appendChild(meta);
 
     list.appendChild(row);
@@ -2385,14 +3327,50 @@ function renderAllMessages() {
   scrollToBottom();
 }
 
+function attachSwipeToReply(row, msgId) {
+  let sx = 0, sy = 0, dx = 0, swiping = false;
+  row.addEventListener("touchstart", (e) => {
+    if (e.touches.length !== 1) return;
+    sx = e.touches[0].clientX;
+    sy = e.touches[0].clientY;
+    dx = 0;
+    swiping = false;
+  }, { passive: true });
+
+  row.addEventListener("touchmove", (e) => {
+    if (e.touches.length !== 1) return;
+    const cx = e.touches[0].clientX - sx;
+    const cy = e.touches[0].clientY - sy;
+    if (!swiping && cx > 14 && Math.abs(cx) > Math.abs(cy) * 1.4) {
+      swiping = true;
+      row.classList.add("swiping");
+    }
+    if (swiping && cx > 0) {
+      dx = Math.min(68, cx);
+      row.style.transform = `translateX(${dx}px)`;
+    }
+  }, { passive: true });
+
+  row.addEventListener("touchend", () => {
+    if (swiping && dx >= 46) {
+      navigator.vibrate?.(16);
+      startReplyById(msgId);
+    }
+    row.style.transform = "";
+    row.classList.remove("swiping");
+    swiping = false;
+    dx = 0;
+  });
+}
+
 function scrollToBottom() {
   const list = document.getElementById("messagesList");
   list.scrollTop = list.scrollHeight;
 }
 
-function sendTextMessage() {
+function sendTextMessage(effectName = null, customText = null) {
   const input = document.getElementById("msgInput");
-  const text = input.value.trim();
+  const text = (customText !== null ? customText : input.value).trim();
   if (!text || !currentUser) return;
 
   const payload = {
@@ -2400,8 +3378,10 @@ function sendTextMessage() {
     type: "text",
     text,
     timestamp: Date.now(),
+    delivered: false,
     seen: false
   };
+  if (effectName) payload.effect = effectName;
   if (replyTarget) payload.replyTo = replyTarget;
 
   db.ref("messages").push(payload);
@@ -2419,21 +3399,45 @@ function sendQuickHeart() {
     sender: currentUser.uid,
     type: "text",
     text: "❤️",
+    effect: "love",
     timestamp: Date.now(),
+    delivered: false,
     seen: false
   });
 }
 
+/* Special Effects Tray */
+function openEffectsTray() {
+  const cur = document.getElementById("msgInput").value.trim();
+  document.getElementById("effectMsgInput").value = cur;
+  openModal("effectsModal");
+  setTimeout(() => document.getElementById("effectMsgInput").focus(), 120);
+}
+
+function sendWithEffect(effectName) {
+  const txt = document.getElementById("effectMsgInput").value.trim();
+  if (!txt) {
+    showToast("Pehle message likho ✨");
+    return;
+  }
+  closeModal("effectsModal");
+  sendTextMessage(effectName, txt);
+}
+
 /* =====================================================================
-   8. MESSAGE ACTIONS: REPLY, REACT, EDIT, UNSEND, COPY
+   8. MESSAGE ACTIONS: REPLY, REACT, EDIT, REPLACE MEDIA, DELETE, UNSEND
 ===================================================================== */
 function openMsgActions(id) {
   selectedMsgId = id;
   const m = messagesMap[id];
   if (!m) return;
   const isMe = m.sender === currentUser.uid;
-  document.getElementById("actCopyBtn").classList.toggle("hidden", m.type !== "text");
-  document.getElementById("actEditBtn").classList.toggle("hidden", !(isMe && m.type === "text"));
+  const hasCopyable = m.type === "text" || !!m.caption;
+  const isMedia = m.type === "image" || m.type === "video";
+
+  document.getElementById("actCopyBtn").classList.toggle("hidden", !hasCopyable);
+  document.getElementById("actEditBtn").classList.toggle("hidden", !(isMe && (m.type === "text" || isMedia)));
+  document.getElementById("actReplaceMediaBtn").classList.toggle("hidden", !(isMe && isMedia));
   document.getElementById("actUnsendBtn").classList.toggle("hidden", !isMe);
   openModal("msgActionModal");
 }
@@ -2447,15 +3451,22 @@ function reactToMsg(emoji) {
 }
 
 function startReplySelected() {
-  const m = messagesMap[selectedMsgId];
+  startReplyById(selectedMsgId);
+  closeModal("msgActionModal");
+}
+
+function startReplyById(id) {
+  const m = messagesMap[id];
   if (!m) return;
   const sName = m.sender === currentUser.uid ? myName : peerName;
-  const preview = m.type === "text" ? m.text : (m.type === "image" ? "📷 Photo" : "🎙️ Voice Note");
-  replyTarget = { id: selectedMsgId, senderName: sName, text: preview.slice(0, 80) };
+  const preview = m.type === "text" ? (m.effect === "gift" && !m.unwrapped ? "🎁 Gift Message" : m.text)
+                : (m.type === "image" ? "📷 Photo"
+                : (m.type === "video" ? "🎬 Video"
+                : (m.type === "audio" ? "🎙️ Voice Note" : "📞 Call")));
+  replyTarget = { id, senderName: sName, text: preview.slice(0, 80) };
   document.getElementById("replySenderLabel").textContent = `Replying to ${sName}`;
   document.getElementById("replyTextLabel").textContent = replyTarget.text;
   document.getElementById("replyBar").classList.add("show");
-  closeModal("msgActionModal");
   document.getElementById("msgInput").focus();
 }
 
@@ -2466,9 +3477,10 @@ function clearReply() {
 
 function copySelectedMsg() {
   const m = messagesMap[selectedMsgId];
-  if (m && m.text) {
-    navigator.clipboard.writeText(m.text);
-    showToast("Message copied");
+  const txt = m ? (m.type === "text" ? m.text : m.caption) : "";
+  if (txt) {
+    navigator.clipboard.writeText(txt);
+    showToast("Copied!");
   }
   closeModal("msgActionModal");
 }
@@ -2477,27 +3489,69 @@ function openEditModal() {
   const m = messagesMap[selectedMsgId];
   if (!m || m.sender !== currentUser.uid) return;
   closeModal("msgActionModal");
-  document.getElementById("editMsgInput").value = m.text || "";
+  document.getElementById("editModalTitle").textContent = m.type === "text" ? "Edit Message" : "Edit Media Caption";
+  document.getElementById("editMsgInput").value = m.type === "text" ? (m.text || "") : (m.caption || "");
   openModal("editMsgModal");
 }
 
 function saveEditedMessage() {
-  const newText = document.getElementById("editMsgInput").value.trim();
-  if (!newText || !selectedMsgId) return;
-  db.ref(`messages/${selectedMsgId}`).update({ text: newText, edited: true });
+  const m = messagesMap[selectedMsgId];
+  if (!m || !selectedMsgId) return;
+  const newVal = document.getElementById("editMsgInput").value.trim();
+  if (m.type === "text") {
+    if (!newVal) return;
+    db.ref(`messages/${selectedMsgId}`).update({ text: newVal, edited: true });
+  } else {
+    db.ref(`messages/${selectedMsgId}`).update({ caption: newVal, edited: true });
+  }
   closeModal("editMsgModal");
-  showToast("Message edited");
+  showToast("Updated!");
+}
+
+function triggerReplaceMedia() {
+  closeModal("msgActionModal");
+  document.getElementById("replaceMediaInput").click();
+}
+
+async function handleReplaceMedia(e) {
+  const file = e.target.files[0];
+  e.target.value = "";
+  if (!file || !selectedMsgId) return;
+  const isVideo = file.type.startsWith("video/");
+  const bar = document.getElementById("uploadBar");
+  bar.textContent = isVideo ? "Replacing Video..." : "Replacing HD Photo...";
+  bar.classList.add("show");
+  try {
+    const url = await uploadToCloudinary(file, isVideo ? "video" : "image");
+    await db.ref(`messages/${selectedMsgId}`).update({
+      type: isVideo ? "video" : "image",
+      mediaUrl: url,
+      edited: true
+    });
+    showToast("Media replaced!");
+  } catch (err) {
+    showToast("Replace failed.");
+  } finally {
+    bar.classList.remove("show");
+  }
+}
+
+function deleteMsgForMe() {
+  if (!selectedMsgId || !currentUser) return;
+  db.ref(`messages/${selectedMsgId}/deletedFor/${currentUser.uid}`).set(true);
+  closeModal("msgActionModal");
+  showToast("Deleted for you");
 }
 
 function confirmUnsend() {
   if (!selectedMsgId) return;
   db.ref(`messages/${selectedMsgId}`).remove();
   closeModal("msgActionModal");
-  showToast("Message unsent");
+  showToast("Unsent for everyone");
 }
 
 /* =====================================================================
-   9. CLOUDINARY HD PHOTO UPLOAD & VOICE NOTES
+   9. CLOUDINARY HD PHOTO, VIDEO & VOICE NOTE UPLOAD
 ===================================================================== */
 async function uploadToCloudinary(fileOrBlob, resourceType = "auto") {
   const fd = new FormData();
@@ -2512,27 +3566,29 @@ async function uploadToCloudinary(fileOrBlob, resourceType = "auto") {
   return data.secure_url;
 }
 
-async function handlePhotoUpload(e) {
+async function handleMediaUpload(e) {
   const file = e.target.files[0];
   e.target.value = "";
   if (!file) return;
+  const isVideo = file.type.startsWith("video/");
   const bar = document.getElementById("uploadBar");
-  bar.textContent = "Uploading HD Photo...";
+  bar.textContent = isVideo ? "Uploading HD Video..." : "Uploading HD Photo...";
   bar.classList.add("show");
   try {
-    const url = await uploadToCloudinary(file, "image");
+    const url = await uploadToCloudinary(file, isVideo ? "video" : "image");
     const payload = {
       sender: currentUser.uid,
-      type: "image",
+      type: isVideo ? "video" : "image",
       mediaUrl: url,
       timestamp: Date.now(),
+      delivered: false,
       seen: false
     };
     if (replyTarget) payload.replyTo = replyTarget;
     await db.ref("messages").push(payload);
     clearReply();
   } catch (err) {
-    showToast("Photo upload fail hua. Network check karein.");
+    showToast("Upload fail hua. File size ya network check karein.");
   } finally {
     bar.classList.remove("show");
   }
@@ -2583,14 +3639,18 @@ async function startVoiceRecording() {
       try {
         const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || "audio/webm" });
         const url = await uploadToCloudinary(blob, "auto");
-        await db.ref("messages").push({
+        const payload = {
           sender: currentUser.uid,
           type: "audio",
           mediaUrl: url,
           duration: recSeconds,
           timestamp: Date.now(),
+          delivered: false,
           seen: false
-        });
+        };
+        if (replyTarget) payload.replyTo = replyTarget;
+        await db.ref("messages").push(payload);
+        clearReply();
       } catch (err) {
         showToast("Voice note send nahi ho paya.");
       } finally {
@@ -2626,7 +3686,6 @@ function stopAndSendVoice() {
   document.getElementById("normalInputBox").classList.remove("hidden");
 }
 
-/* Inline Voice Player */
 let activeVoiceAudio = null;
 let activeVoiceBtn = null;
 function toggleVoicePlay(btn, url) {
@@ -2654,7 +3713,7 @@ function toggleVoicePlay(btn, url) {
 }
 
 /* =====================================================================
-   10. LIVE AUDIO & VIDEO CALLING (WebRTC + FIREBASE SIGNALING)
+   10. LIVE AUDIO & VIDEO CALLING + CALL HISTORY LOGGED IN CHAT
 ===================================================================== */
 let pc = null;
 let localStream = null;
@@ -2684,6 +3743,28 @@ function playRingtone() {
 }
 function stopRingtone() { if (ringtoneInt) clearInterval(ringtoneInt); ringtoneInt = null; }
 
+async function logCallOnceToChat(endReason) {
+  const snap = await db.ref("call").once("value");
+  const data = snap.val();
+  if (!data || data.logged) return;
+  const tx = await db.ref("call/logged").transaction(cur => (cur ? undefined : true));
+  if (!tx.committed) return;
+
+  const dur = data.connectedAt ? Math.max(1, Math.floor((Date.now() - data.connectedAt) / 1000)) : 0;
+  const finalStatus = data.connectedAt ? "completed" : endReason;
+
+  await db.ref("messages").push({
+    sender: data.caller,
+    type: "call",
+    callType: data.type || "audio",
+    callStatus: finalStatus,
+    duration: dur,
+    timestamp: Date.now(),
+    delivered: true,
+    seen: true
+  });
+}
+
 async function startCall(type) {
   activeCallType = type;
   isCaller = true;
@@ -2710,6 +3791,7 @@ async function startCall(type) {
     callee: peerUid,
     type,
     status: "ringing",
+    logged: false,
     offer: { type: offer.type, sdp: offer.sdp },
     timestamp: Date.now()
   });
@@ -2774,6 +3856,7 @@ async function acceptIncomingCall() {
 
   await db.ref("call").update({
     status: "connected",
+    connectedAt: Date.now(),
     answer: { type: answer.type, sdp: answer.sdp }
   });
 
@@ -2796,11 +3879,8 @@ function setupPeerConnection() {
 
   pc.ontrack = (event) => {
     const stream = event.streams[0];
-    if (activeCallType === "video") {
-      document.getElementById("remoteVideo").srcObject = stream;
-    } else {
-      document.getElementById("remoteAudio").srcObject = stream;
-    }
+    if (activeCallType === "video") document.getElementById("remoteVideo").srcObject = stream;
+    else document.getElementById("remoteAudio").srcObject = stream;
   };
 
   pc.onicecandidate = (event) => {
@@ -2851,15 +3931,18 @@ function toggleCallCam() {
   document.getElementById("toggleCamBtn").classList.toggle("off", !track.enabled);
 }
 
-function declineIncomingCall() {
+async function declineIncomingCall() {
   stopRingtone();
-  db.ref("call/status").set("ended");
+  await logCallOnceToChat("declined");
+  await db.ref("call/status").set("ended");
+  setTimeout(() => db.ref("call").remove(), 700);
   cleanupCall();
 }
 
-function endActiveCall() {
-  db.ref("call/status").set("ended");
-  setTimeout(() => db.ref("call").remove(), 800);
+async function endActiveCall() {
+  await logCallOnceToChat("missed");
+  await db.ref("call/status").set("ended");
+  setTimeout(() => db.ref("call").remove(), 700);
   cleanupCall();
 }
 
@@ -2880,7 +3963,7 @@ function cleanupCall() {
 }
 
 /* =====================================================================
-   11. MODALS, GALLERY, LIGHTBOX & HELPERS
+   11. NICKNAMES, SECRET PRIVACY PANEL, GALLERY & HELPERS
 ===================================================================== */
 function openModal(id) { document.getElementById(id).classList.remove("hidden"); }
 function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
@@ -2892,19 +3975,83 @@ function setChatTheme(theme) {
   showToast("Theme changed!");
 }
 
+function openNicknameModal() {
+  closeModal("settingsModal");
+  document.getElementById("nickMonikaInput").value = nicknames[MONIKA_UID] || "Betuu jiiii 🥰";
+  document.getElementById("nickPiyushInput").value = nicknames[PIYUSH_UID] || "Piyush ❤️";
+  openModal("nicknameModal");
+}
+
+function saveNicknames() {
+  const mNick = document.getElementById("nickMonikaInput").value.trim() || "Betuu jiiii 🥰";
+  const pNick = document.getElementById("nickPiyushInput").value.trim() || "Piyush ❤️";
+  db.ref("settings/nicknames").set({ [MONIKA_UID]: mNick, [PIYUSH_UID]: pNick });
+  closeModal("nicknameModal");
+  showToast("Nicknames updated!");
+}
+
+/* Secret 5-Tap Unlock on "P & M Private • v2.0" */
+let secretTapCount = 0;
+let secretTapTimer = null;
+function handleSecretTap() {
+  secretTapCount++;
+  clearTimeout(secretTapTimer);
+  if (secretTapCount >= 5) {
+    secretTapCount = 0;
+    closeModal("settingsModal");
+    syncPrivacyCheckboxes();
+    openModal("privacyModal");
+    navigator.vibrate?.(25);
+  } else {
+    secretTapTimer = setTimeout(() => { secretTapCount = 0; }, 1600);
+  }
+}
+
+function syncPrivacyCheckboxes() {
+  document.getElementById("privOnline").checked = myPrivacy.showOnline !== false;
+  document.getElementById("privLastSeen").checked = myPrivacy.showLastSeen !== false;
+  document.getElementById("privSeen").checked = myPrivacy.showSeen !== false;
+  document.getElementById("privTyping").checked = myPrivacy.showTyping !== false;
+  document.getElementById("privNotify").checked = myPrivacy.notifications !== false;
+}
+
+function savePrivacySettings(askNotifPerm = false) {
+  if (!currentUser) return;
+  myPrivacy = {
+    showOnline: document.getElementById("privOnline").checked,
+    showLastSeen: document.getElementById("privLastSeen").checked,
+    showSeen: document.getElementById("privSeen").checked,
+    showTyping: document.getElementById("privTyping").checked,
+    notifications: document.getElementById("privNotify").checked
+  };
+  db.ref(`privacy/${currentUser.uid}`).set(myPrivacy);
+  if (askNotifPerm && myPrivacy.notifications && "Notification" in window && Notification.permission === "default") {
+    Notification.requestPermission();
+  }
+  showToast("Privacy settings saved");
+}
+
 function openSharedGallery() {
   closeModal("settingsModal");
   const grid = document.getElementById("sharedGalleryGrid");
   grid.innerHTML = "";
-  const imgs = Object.values(messagesMap).filter(m => m.type === "image").reverse();
-  if (!imgs.length) {
-    grid.innerHTML = `<div style="grid-column:span 3;text-align:center;padding:24px;color:var(--ig-sub);font-size:13px;">Abhi koi photo share nahi hui hai 📸</div>`;
+  const media = Object.values(messagesMap).filter(m => (m.type === "image" || m.type === "video") && !(m.deletedFor && m.deletedFor[currentUser.uid])).reverse();
+  if (!media.length) {
+    grid.innerHTML = `<div style="grid-column:span 3;text-align:center;padding:24px;color:var(--ig-sub);font-size:13px;">Abhi koi photo ya video share nahi hui hai 📸</div>`;
   } else {
-    imgs.forEach(m => {
-      const el = document.createElement("img");
-      el.src = m.mediaUrl;
-      el.onclick = () => { closeModal("galleryModal"); openLightbox(m.mediaUrl); };
-      grid.appendChild(el);
+    media.forEach(m => {
+      if (m.type === "video") {
+        const v = document.createElement("video");
+        v.src = m.mediaUrl;
+        v.muted = true;
+        v.onclick = () => { window.open(m.mediaUrl, "_blank"); };
+        grid.appendChild(v);
+      } else {
+        const el = document.createElement("img");
+        el.src = m.mediaUrl;
+        el.onclick = () => { closeModal("galleryModal"); openLightbox(m.mediaUrl); };
+        grid.appendChild(el);
+      }
     });
   }
   openModal("galleryModal");
