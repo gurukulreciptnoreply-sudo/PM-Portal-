@@ -1,12 +1,13 @@
 /* =====================================================================
-   P.M. PRIVATE WORLD — SW.JS (PHASE 2: OFFLINE MODE + PWA INSTALL)
-   Caches App Shell, Firebase SDK, Fonts, & Cloudinary Photos/Videos/Audio
-   with full HTTP 206 Range support for Offline Video & Voice Playback
+   P.M. PRIVATE WORLD — SW.JS (PHASE 3, PART 1: OFFLINE + BACKGROUND PUSH)
+   - Offline App Shell, Firebase SDK, Fonts & Cloudinary Media (206 Range)
+   - Background Push Notifications (Instagram-style, works when app closed)
+   - Notification Tap -> Opens/Focuses directly into Active Chat Room
 ===================================================================== */
 
-const SHELL_CACHE = "pm-shell-v3";
+const SHELL_CACHE = "pm-shell-v4";
 const MEDIA_CACHE = "pm-media-v3";
-const MAX_AUTO_VIDEO_BYTES = 25 * 1024 * 1024; // 25 MB safety limit per video
+const MAX_AUTO_VIDEO_BYTES = 25 * 1024 * 1024;
 
 const CORE_ASSETS = [
   "./",
@@ -17,6 +18,7 @@ const CORE_ASSETS = [
   "./ig-feed.js",
   "./chat-engine.js",
   "./offline-db.js",
+  "./push-engine.js",
   "./manifest.json",
   "./icon.png"
 ];
@@ -34,6 +36,8 @@ const OPTIONAL_ASSETS = [
   "https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js",
   "https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"
 ];
+
+let clientInChatState = false;
 
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
@@ -56,7 +60,65 @@ self.addEventListener("activate", (event) => {
   })());
 });
 
-/* Handle Range Requests (206 Partial Content) from Cache for Offline Video & Voice Notes */
+/* ===================== BACKGROUND PUSH NOTIFICATIONS ===================== */
+self.addEventListener("push", (event) => {
+  event.waitUntil((async () => {
+    let payload = {};
+    try {
+      payload = event.data ? event.data.json() : {};
+    } catch (_) {
+      payload = { data: { title: "P.M.", body: event.data ? event.data.text() : "New message" } };
+    }
+
+    const d = payload.data || payload.notification || payload || {};
+    const title = d.title || "P.M.";
+    const body = d.body || "New message ❤️";
+    const msgType = d.msgType || "text";
+    const tag = d.tag || (msgType === "call" ? "pm-call" : "pm-dm");
+    const targetUrl = d.url || "./index.html?open=chat";
+
+    // Double-check if an open window is currently visible & inside chat room
+    const windowClients = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+    const focusedVisible = windowClients.some(c => c.focused && c.visibilityState === "visible");
+    if (focusedVisible && clientInChatState && msgType !== "call") {
+      return; // User is already looking inside the chat -> suppress OS notification
+    }
+
+    const options = {
+      body: body,
+      icon: "./icon.png",
+      badge: "./icon.png",
+      tag: tag,
+      renotify: true,
+      requireInteraction: msgType === "call",
+      vibrate: msgType === "call" ? [300, 150, 300, 150, 300] : [160, 70, 160],
+      data: { url: targetUrl, msgType: msgType }
+    };
+
+    await self.registration.showNotification(title, options);
+  })());
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const targetUrl = (event.notification.data && event.notification.data.url) || "./index.html?open=chat";
+
+  event.waitUntil((async () => {
+    const windowClients = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+    for (const client of windowClients) {
+      if (client.url && client.url.indexOf(self.registration.scope) !== -1) {
+        await client.focus();
+        client.postMessage({ type: "OPEN_CHAT" });
+        return;
+      }
+    }
+    if (self.clients.openWindow) {
+      await self.clients.openWindow(targetUrl);
+    }
+  })());
+});
+
+/* ===================== RANGE SUPPORT FOR OFFLINE VIDEO/VOICE ===================== */
 async function serveWithRangeSupport(request, cachedResponse) {
   const rangeHeader = request.headers.get("range");
   if (!rangeHeader || !cachedResponse || cachedResponse.type === "opaque" || cachedResponse.status !== 200) {
@@ -72,10 +134,7 @@ async function serveWithRangeSupport(request, cachedResponse) {
     const start = parseInt(match[1], 10);
     const end = match[2] ? Math.min(parseInt(match[2], 10), total - 1) : total - 1;
     if (isNaN(start) || isNaN(end) || start >= total || start > end) {
-      return new Response(null, {
-        status: 416,
-        headers: { "Content-Range": `bytes */${total}` }
-      });
+      return new Response(null, { status: 416, headers: { "Content-Range": `bytes */${total}` } });
     }
 
     const chunk = buf.slice(start, end + 1);
@@ -95,7 +154,6 @@ async function serveWithRangeSupport(request, cachedResponse) {
   }
 }
 
-/* Safely fetch & store a full Cloudinary media file into MEDIA_CACHE */
 async function cacheMediaUrl(url) {
   if (!url || !url.startsWith("https://res.cloudinary.com/")) return false;
   try {
@@ -116,18 +174,19 @@ async function cacheMediaUrl(url) {
   }
 }
 
-/* Messages from offline-db.js (Prefetch media, clear cache, or skip waiting) */
 self.addEventListener("message", (event) => {
   const data = event.data || {};
   if (data.type === "SKIP_WAITING") {
     self.skipWaiting();
     return;
   }
+  if (data.type === "IN_CHAT_STATE") {
+    clientInChatState = !!data.inChat;
+    return;
+  }
   if (data.type === "CACHE_MEDIA" && Array.isArray(data.urls)) {
     event.waitUntil((async () => {
-      for (const u of data.urls) {
-        await cacheMediaUrl(u);
-      }
+      for (const u of data.urls) await cacheMediaUrl(u);
     })());
     return;
   }
@@ -139,21 +198,14 @@ self.addEventListener("message", (event) => {
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
-
   const url = new URL(req.url);
 
-  // 1. Cloudinary HD Media (Photos, Videos, Voice Notes) -> Cache-First + Range Support
   if (url.hostname === "res.cloudinary.com") {
     event.respondWith((async () => {
       const cache = await caches.open(MEDIA_CACHE);
       const cached = await cache.match(req.url);
-      if (cached) {
-        return serveWithRangeSupport(req, cached);
-      }
-
-      // Not cached yet: fetch from network
+      if (cached) return serveWithRangeSupport(req, cached);
       try {
-        // If browser sent Range header (video/audio), pass through & cache full copy in background
         if (req.headers.get("range")) {
           const netRes = await fetch(req);
           event.waitUntil(cacheMediaUrl(req.url));
@@ -162,9 +214,7 @@ self.addEventListener("fetch", (event) => {
         const netRes = await fetch(req, { mode: "cors" });
         if (netRes && netRes.status === 200) {
           const len = parseInt(netRes.headers.get("Content-Length") || "0", 10);
-          if (len <= MAX_AUTO_VIDEO_BYTES) {
-            cache.put(req.url, netRes.clone());
-          }
+          if (len <= MAX_AUTO_VIDEO_BYTES) cache.put(req.url, netRes.clone());
         }
         return netRes;
       } catch (_) {
@@ -174,7 +224,6 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // 2. Firebase SDK Scripts & Google Fonts -> Cache-First (Stale-While-Revalidate)
   if (
     url.hostname === "www.gstatic.com" ||
     url.hostname === "fonts.googleapis.com" ||
@@ -194,9 +243,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // 3. Same-Origin App Files (HTML, CSS, JS, Icons, bg1-bg6.jpg) -> Network-First with Offline Fallback
   if (url.origin === self.location.origin) {
-    // Images/Audio on same origin -> Cache-First for instant load
     if (/\.(png|jpg|jpeg|webp|mp3|svg)$/i.test(url.pathname)) {
       event.respondWith((async () => {
         const cache = await caches.open(SHELL_CACHE);
@@ -213,14 +260,11 @@ self.addEventListener("fetch", (event) => {
       return;
     }
 
-    // HTML / CSS / JS -> Network-First so GitHub updates arrive immediately, Cache fallback when offline
     event.respondWith((async () => {
       const cache = await caches.open(SHELL_CACHE);
       try {
         const netRes = await fetch(req);
-        if (netRes && netRes.status === 200) {
-          cache.put(req, netRes.clone());
-        }
+        if (netRes && netRes.status === 200) cache.put(req, netRes.clone());
         return netRes;
       } catch (_) {
         const cached = await cache.match(req, { ignoreSearch: true });

@@ -35,7 +35,9 @@ const CLOUDINARY_PRESET = "pm_media";
 
 // Firebase Web Push VAPID Public Key (Used in Phase 3 FCM Background Push)
 const FCM_VAPID_KEY = "BOF5yG-9U1e7CyUJIWNdv3maAKOitkdtbWFbrkyWpHagHmTpbgaQadb2yNhrXao3MUOHrROI6VDoXmp-LE4GGqM";
+// ⬇️ YAHAN APNA GOOGLE APPS SCRIPT "/exec" URL PASTE KAREIN (Phase 3 Part 1)
 const PUSH_SERVER_URL = "";
+const PUSH_APP_SECRET = "PM_23092021_SECRET_KEY";
 
 // Monika's 6 background photos uploaded in repo (used for Birthday & soft Chat backdrop only)
 const BG_PHOTOS = ["bg1.jpg", "bg2.jpg", "bg3.jpg", "bg4.jpg", "bg5.jpg", "bg6.jpg"];

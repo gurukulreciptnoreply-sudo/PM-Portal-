@@ -52,6 +52,11 @@
 <!-- Toast Notification -->
 <div id="toastBox"></div>
 
+<!-- Offline Mode Banner -->
+<div id="offlineBanner" class="hidden" style="position:fixed;top:0;left:0;right:0;z-index:350;background:#b45309;color:#fff;font-size:11.5px;font-weight:700;text-align:center;padding:4px 10px;">
+  📡 Offline Mode • Purani chats &amp; saved media dikh rahe hain
+</div>
+
 <!-- ===================== 1. BIRTHDAY PORTAL (DEC 21 - DEC 27, UNTOUCHED) ===================== -->
 <section id="birthdayPortal" class="hidden">
   <div class="bg-photo-layer" id="bgPhotoLayer"></div>
@@ -309,6 +314,16 @@
       <div class="dm-section-head">
         <span>Messages</span>
         <span style="color:var(--ig-blue);font-size:13px;font-weight:600;" onclick="openModal('settingsModal')">Privacy</span>
+      </div>
+      <div id="dmPushBanner" class="hidden" style="margin:6px 14px 10px;padding:10px 12px;background:linear-gradient(135deg,#1d1429,#152238);border:1px solid #2e3b55;border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;">
+        <div style="font-size:12px;line-height:1.4;color:#e5e5e5;">
+          <b>🔔 Message Alerts</b><br>
+          <span style="color:#a8a8a8;">App band hone par bhi turant notification paayein</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-shrink:0;">
+          <button onclick="requestPushPermissionAndRegister()" style="background:#0095f6;color:#fff;border:none;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;">Enable</button>
+          <button onclick="dismissPushBanner()" style="background:none;border:none;color:#8e8e8e;font-size:16px;cursor:pointer;padding:0 4px;">✕</button>
+        </div>
       </div>
       <div id="dmThreadsList"></div>
       <div id="dmSearchResults" class="hidden" style="padding:8px 16px;"></div>
@@ -688,6 +703,8 @@
     <button class="sheet-btn" onclick="openSharedGallery()">🖼️ Shared HD Photos &amp; Videos</button>
     <button class="sheet-btn" onclick="document.getElementById('dpInput').click()">👤 Change My Profile Photo</button>
     <input type="file" id="dpInput" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)">
+    <button class="sheet-btn" id="enablePushSettingsBtn" onclick="requestPushPermissionAndRegister()">🔔 Enable Background Notifications</button>
+    <button class="sheet-btn" onclick="openOfflineStorageModal()">💾 Offline Storage &amp; Sync</button>
     <button class="sheet-btn hidden" id="installPwaBtn" onclick="triggerPwaInstall()">📲 Install P.M. App</button>
     <button class="sheet-btn danger" onclick="handleLogout()">🚪 Log Out</button>
     <div class="secret-ver-footer" id="secretPrivacyTrigger" onclick="handleSecretTap()">P.M. Private • v3.0</div>
@@ -731,6 +748,16 @@
   </div>
 </div>
 
+<!-- Offline Storage & Sync Modal -->
+<div class="modal-backdrop center hidden" id="offlineStorageModal" onclick="closeModalOnBg(event,'offlineStorageModal')">
+  <div class="modal-sheet">
+    <div class="sheet-title">💾 Offline Storage &amp; Sync</div>
+    <div id="offlineStatsText" style="margin-bottom:14px;"></div>
+    <button class="ig-login-btn" id="syncOfflineNowBtn" onclick="syncAllMediaOfflineNow()" style="margin-bottom:8px;">💾 Save All Recent Media Offline</button>
+    <button class="sheet-btn" onclick="closeModal('offlineStorageModal')" style="justify-content:center;color:#a8a8a8;">Close</button>
+  </div>
+</div>
+
 <!-- Fullscreen Image Lightbox -->
 <div id="imgLightbox" class="hidden">
   <div class="lightbox-bar">
@@ -771,5 +798,7 @@
 <script src="birthday.js"></script>
 <script src="ig-feed.js"></script>
 <script src="chat-engine.js"></script>
+<script src="offline-db.js"></script>
+<script src="push-engine.js"></script>
 </body>
 </html>
