@@ -44,8 +44,9 @@ function switchTab(tabName) {
   }
 
   if (tabName === "profile" && PM.currentUser) {
-    if (!viewingProfileUid) viewingProfileUid = PM.currentUser.uid;
-    renderProfilePage(viewingProfileUid);
+    if (!switchTab._keepViewingUid) viewingProfileUid = PM.currentUser.uid;
+    switchTab._keepViewingUid = false;
+    renderProfilePage(viewingProfileUid || PM.currentUser.uid);
   }
   if (tabName === "dm") renderDmInbox();
   if (tabName === "explore") renderExploreGrid();
@@ -74,13 +75,40 @@ function initInstagramFeedSync() {
   if (!PM.currentUser) return;
   viewingProfileUid = PM.currentUser.uid;
 
-  // Ensure default profiles exist in Firebase once
-  ALLOWED_UIDS.forEach(uid => {
-    db.ref(`profiles/${uid}`).once("value", snap => {
-      if (!snap.exists()) {
-        db.ref(`profiles/${uid}`).set(DEFAULT_PROFILES[uid]);
-      }
-    });
+  // Render immediately with email-matched defaults (no flash)
+  updateNavAndHeaderAvatars();
+  renderProfilePage(viewingProfileUid);
+
+  // Auto-create OR Auto-repair previously swapped profiles in Firebase RTDB
+  db.ref("profiles").once("value", snap => {
+    const data = snap.val() || {};
+    const pData = data[PIYUSH_UID] || null;
+    const mData = data[MONIKA_UID] || null;
+
+    const isSwapped =
+      (mData && (mData.username === "piyush_royal_26" || mData.role === "piyush")) ||
+      (pData && (pData.username === "bequeen899" || pData.role === "monika"));
+
+    if (isSwapped) {
+      // Preserve any real uploaded Cloudinary DP while fixing the swap
+      const piyushFixed = JSON.parse(JSON.stringify(DEFAULT_PROFILES[PIYUSH_UID]));
+      const monikaFixed = JSON.parse(JSON.stringify(DEFAULT_PROFILES[MONIKA_UID]));
+      if (pData && pData.avatar && pData.avatar.startsWith("https://")) piyushFixed.avatar = pData.avatar;
+      if (mData && mData.avatar && mData.avatar.startsWith("https://")) monikaFixed.avatar = mData.avatar;
+      db.ref(`profiles/${PIYUSH_UID}`).set(piyushFixed);
+      db.ref(`profiles/${MONIKA_UID}`).set(monikaFixed);
+      return;
+    }
+
+    if (!pData || !pData.username) {
+      const mergedP = { ...DEFAULT_PROFILES[PIYUSH_UID], ...(pData || {}) };
+      if (mergedP.avatar === "bg1.jpg") mergedP.avatar = "";
+      db.ref(`profiles/${PIYUSH_UID}`).set(mergedP);
+    }
+    if (!mData || !mData.username) {
+      const mergedM = { ...DEFAULT_PROFILES[MONIKA_UID], ...(mData || {}) };
+      db.ref(`profiles/${MONIKA_UID}`).set(mergedM);
+    }
   });
 
   // Sync Profiles
@@ -748,12 +776,7 @@ function renderExploreGrid() {
     .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
 
   if (!filtered.length) {
-    // Show Monika's 6 memory photos as default Explore memories
-    grid.innerHTML = BG_PHOTOS.map((src, i) => `
-      <div class="explore-tile" onclick="openLightbox('${src}')">
-        <img src="${src}" loading="lazy" alt="Memory ${i + 1}">
-        <span class="explore-tile-badge">❤️ P.M.</span>
-      </div>`).join("");
+    grid.innerHTML = "";
     return;
   }
 
@@ -784,6 +807,7 @@ function renderExploreGrid() {
 /* ===================== 10. VERIFIED PROFILE & HIGHLIGHTS ===================== */
 function viewProfile(uid) {
   viewingProfileUid = uid;
+  switchTab._keepViewingUid = true;
   switchTab("profile");
 }
 

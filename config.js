@@ -1,6 +1,6 @@
 /* =====================================================================
-   P.M. PRIVATE INSTAGRAM WORLD — CONFIG.JS (PHASE 1, PART 1 - CLEAN)
-   Firebase + Cloudinary + VAPID + Verified Profiles + Native FLAG_SECURE Hook
+   P.M. PRIVATE INSTAGRAM WORLD — CONFIG.JS (AUTO IDENTITY SYNC FIX)
+   Firebase + Cloudinary + VAPID + Auto Email-Matched Verified Profiles
 ===================================================================== */
 
 const firebaseConfig = {
@@ -21,10 +21,13 @@ const db = firebase.database();
 // Keep user logged in persistently until manual Log Out
 auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() => {});
 
-// Strict 2-User Access Lock
-const PIYUSH_UID = "HPMiO3RjajQncJPJugVbeAMIyVP2";
-const MONIKA_UID = "mJzww4bY1uOYCvBzC5FoBdhvZXW2";
-const ALLOWED_UIDS = [PIYUSH_UID, MONIKA_UID];
+// Strict 2-User Access Lock (Auto-matched to Piyush/Monika on login via email)
+const ALLOWED_UIDS = [
+  "HPMiO3RjajQncJPJugVbeAMIyVP2",
+  "mJzww4bY1uOYCvBzC5FoBdhvZXW2"
+];
+let MONIKA_UID = "HPMiO3RjajQncJPJugVbeAMIyVP2";
+let PIYUSH_UID = "mJzww4bY1uOYCvBzC5FoBdhvZXW2";
 
 // Cloudinary HD Media Upload Config
 const CLOUDINARY_CLOUD = "ygsmcv6r";
@@ -32,10 +35,9 @@ const CLOUDINARY_PRESET = "pm_media";
 
 // Firebase Web Push VAPID Public Key (Used in Phase 3 FCM Background Push)
 const FCM_VAPID_KEY = "BOF5yG-9U1e7CyUJIWNdv3maAKOitkdtbWFbrkyWpHagHmTpbgaQadb2yNhrXao3MUOHrROI6VDoXmp-LE4GGqM";
-// Phase 3 Google Apps Script Push Relay URL (filled in Phase 3)
 const PUSH_SERVER_URL = "";
 
-// Monika's 6 background photos uploaded in repo
+// Monika's 6 background photos uploaded in repo (used for Birthday & soft Chat backdrop only)
 const BG_PHOTOS = ["bg1.jpg", "bg2.jpg", "bg3.jpg", "bg4.jpg", "bg5.jpg", "bg6.jpg"];
 
 // WebRTC ICE Servers
@@ -47,9 +49,10 @@ const ICE_SERVERS = {
   ]
 };
 
-// Default Verified + VIP Subscription Profiles (Synced & Editable in Firebase)
-const DEFAULT_PROFILES = {
-  [PIYUSH_UID]: {
+// Role-Based Profile Templates (Never hardcoded to a wrong UID!)
+const PROFILE_TEMPLATES = {
+  piyush: {
+    role: "piyush",
     username: "piyush_royal_26",
     displayName: "Piyush ❤️",
     verified: true,
@@ -61,7 +64,8 @@ const DEFAULT_PROFILES = {
     avatar: "",
     highlights: []
   },
-  [MONIKA_UID]: {
+  monika: {
+    role: "monika",
     username: "bequeen899",
     displayName: "Beauty queen",
     verified: true,
@@ -78,16 +82,19 @@ const DEFAULT_PROFILES = {
   }
 };
 
+let DEFAULT_PROFILES = {};
+
 // Shared App State across all modular files
 const PM = {
   currentUser: null,
+  myRole: null,           // "piyush" | "monika"
   peerUid: null,
   activeTab: "home",      // home | reels | dm | explore | profile
   inChatRoom: false,      // true ONLY when inside active DM chat room & tab visible
   appInitialized: false,
   bootDone: false,
-  profiles: JSON.parse(JSON.stringify(DEFAULT_PROFILES)),
-  nicknames: { [MONIKA_UID]: "Betuu jiiii 🥰", [PIYUSH_UID]: "Piyush ❤️" },
+  profiles: {},
+  nicknames: {},
   myPrivacy: {
     showOnline: true,
     showLastSeen: true,
@@ -108,6 +115,45 @@ const PM = {
   storiesMap: {},
   notesMap: {}
 };
+
+function rebuildIdentityDefaults() {
+  DEFAULT_PROFILES = {
+    [PIYUSH_UID]: JSON.parse(JSON.stringify(PROFILE_TEMPLATES.piyush)),
+    [MONIKA_UID]: JSON.parse(JSON.stringify(PROFILE_TEMPLATES.monika))
+  };
+  PM.profiles = JSON.parse(JSON.stringify(DEFAULT_PROFILES));
+  PM.nicknames = {
+    [MONIKA_UID]: "Betuu jiiii 🥰",
+    [PIYUSH_UID]: "Piyush ❤️"
+  };
+}
+rebuildIdentityDefaults();
+
+/* ===================== AUTO-DETECT PIYUSH vs MONIKA FROM LOGIN EMAIL ===================== */
+function resolveUserIdentities(user) {
+  if (!user || !ALLOWED_UIDS.includes(user.uid)) return;
+  const email = (user.email || "").toLowerCase();
+  const otherUid = ALLOWED_UIDS.find(u => u !== user.uid);
+
+  const isMonika = email.includes("monika") || email.includes("mona") || email.includes("bequeen") || email.includes("betu");
+  const isPiyush = email.includes("piyush") || email.includes("royal");
+
+  if (isMonika) {
+    MONIKA_UID = user.uid;
+    PIYUSH_UID = otherUid;
+    PM.myRole = "monika";
+  } else if (isPiyush) {
+    PIYUSH_UID = user.uid;
+    MONIKA_UID = otherUid;
+    PM.myRole = "piyush";
+  } else {
+    // Fallback if email has neither keyword
+    PM.myRole = (user.uid === MONIKA_UID) ? "monika" : "piyush";
+  }
+
+  PM.peerUid = otherUid;
+  rebuildIdentityDefaults();
+}
 
 /* ===================== COMMON HELPERS ===================== */
 function showToast(msg) {
@@ -213,7 +259,6 @@ function updateMyPresence(stateOverride = null) {
   }).catch(() => {});
 }
 
-// Track app background/foreground cleanly for Online / Data On / Seen status
 document.addEventListener("visibilitychange", () => {
   if (!PM.currentUser) return;
   updateMyPresence();

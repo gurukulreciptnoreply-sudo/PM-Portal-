@@ -94,7 +94,7 @@ async function handleLogout() {
 auth.onAuthStateChanged((user) => {
   if (user && ALLOWED_UIDS.includes(user.uid)) {
     PM.currentUser = user;
-    PM.peerUid = user.uid === PIYUSH_UID ? MONIKA_UID : PIYUSH_UID;
+    resolveUserIdentities(user);
   } else {
     if (user) auth.signOut();
     PM.currentUser = null;
@@ -220,10 +220,21 @@ function initChatEngine() {
   initChatBgSlideshow();
   refreshNicknameLabels();
 
-  // Sync Nicknames
+  // Sync Nicknames (with auto-repair if previously swapped)
   db.ref("settings/nicknames").on("value", (snap) => {
     const val = snap.val();
     if (val) {
+      const pNick = String(val[PIYUSH_UID] || "");
+      const mNick = String(val[MONIKA_UID] || "");
+      const looksSwapped =
+        (/betu|mona|monika|beauty/i.test(pNick) && /piyush|royal/i.test(mNick));
+      if (looksSwapped) {
+        db.ref("settings/nicknames").set({
+          [MONIKA_UID]: pNick,
+          [PIYUSH_UID]: mNick
+        });
+        return;
+      }
       if (val[MONIKA_UID]) PM.nicknames[MONIKA_UID] = val[MONIKA_UID];
       if (val[PIYUSH_UID]) PM.nicknames[PIYUSH_UID] = val[PIYUSH_UID];
       refreshNicknameLabels();
@@ -279,7 +290,10 @@ function initChatEngine() {
       document.getElementById("introAvatarBox").innerHTML = imgTag;
       document.getElementById("callAvatarBox").innerHTML = imgTag;
     } else {
-      document.getElementById("peerAvatarBox").textContent = pName[0];
+      const letter = (pName || "P")[0].toUpperCase();
+      document.getElementById("peerAvatarBox").textContent = letter;
+      document.getElementById("introAvatarBox").textContent = letter;
+      document.getElementById("callAvatarBox").textContent = letter;
     }
   });
 
