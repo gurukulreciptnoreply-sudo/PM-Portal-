@@ -5,7 +5,7 @@
    - Notification Tap -> Opens/Focuses directly into Active Chat Room
 ===================================================================== */
 
-const SHELL_CACHE = "pm-shell-v6";
+const SHELL_CACHE = "pm-shell-v7";
 const MEDIA_CACHE = "pm-media-v3";
 const MAX_AUTO_VIDEO_BYTES = 25 * 1024 * 1024;
 

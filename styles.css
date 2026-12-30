@@ -1913,3 +1913,40 @@ img, video {
   white-space: nowrap;
 }
 #toastBox.show { transform: translateX(-50%) translateY(0); }
+
+/* ===================== CHAT HIDE-10 & LIFETIME HISTORY BAR ===================== */
+#chatHideBtn.hide-active {
+  background: rgba(236, 72, 153, 0.24);
+  border: 1px solid rgba(236, 72, 153, 0.65);
+  font-size: 16px;
+}
+.chat-history-bar {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(38, 38, 38, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #e5e5e5;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  margin: 4px 0 10px;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+.chat-history-bar:active {
+  transform: scale(0.97);
+}
+.chat-history-bar.hidden-mode {
+  background: rgba(236, 72, 153, 0.18);
+  border-color: rgba(236, 72, 153, 0.45);
+  color: #fbcfe8;
+}
+.chat-history-link {
+  color: #38bdf8;
+  text-decoration: underline;
+  font-weight: 700;
+  margin-left: 4px;
+}

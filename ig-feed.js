@@ -6,14 +6,20 @@
 
 let viewingProfileUid = null;
 let activeProfileGridTab = "posts";
+const navTabStack = ["home"];
 let activeCreateMode = "post";
 let storyQueue = [];
 let storyIdx = 0;
 let storyTimer = null;
 
 /* ===================== 1. TAB & CHAT ROOM ROUTING ===================== */
-function switchTab(tabName) {
+function switchTab(tabName, fromBack = false) {
   PM.activeTab = tabName;
+  if (!fromBack && navTabStack[navTabStack.length - 1] !== tabName) {
+    navTabStack.push(tabName);
+    if (navTabStack.length > 20) navTabStack.shift();
+  }
+  if (typeof ensureBackGuard === "function") ensureBackGuard();
   const views = {
     home: "tabHome",
     reels: "tabReels",
@@ -56,8 +62,10 @@ function switchTab(tabName) {
 function openChatRoom() {
   document.getElementById("chatApp").classList.remove("hidden");
   PM.inChatRoom = true;
+  if (typeof ensureBackGuard === "function") ensureBackGuard();
   updateMyPresence("online");
   if (typeof markVisibleMessagesSeen === "function") markVisibleMessagesSeen();
+  if (typeof updateChatHideBtnUI === "function") updateChatHideBtnUI();
   if (typeof scrollToBottom === "function") setTimeout(scrollToBottom, 60);
   const badge = document.getElementById("navDmBadge");
   if (badge) badge.classList.add("hidden");
@@ -126,7 +134,7 @@ function initInstagramFeedSync() {
   });
 
   // Sync Posts
-  db.ref("posts").limitToLast(120).on("value", snap => {
+  db.ref("posts").on("value", snap => {
     PM.postsMap = snap.val() || {};
     renderHomeFeed();
     renderExploreGrid();
@@ -134,7 +142,7 @@ function initInstagramFeedSync() {
   });
 
   // Sync Reels
-  db.ref("reels").limitToLast(100).on("value", snap => {
+  db.ref("reels").on("value", snap => {
     PM.reelsMap = snap.val() || {};
     if (PM.activeTab === "reels") renderReelsFeed();
     renderExploreGrid();
@@ -740,10 +748,16 @@ function filterDmMessages(query) {
     resBox.innerHTML = "";
     return;
   }
-  const hits = Object.values(PM.messagesMap || {})
-    .filter(m => !(m.deletedFor && m.deletedFor[PM.currentUser.uid]) && (m.text || m.caption || "").toLowerCase().includes(q))
+  let pool = Object.values(PM.messagesMap || {})
+    .filter(m => !(m.deletedFor && m.deletedFor[PM.currentUser.uid]))
+    .sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
+  if (typeof chatHideMode !== "undefined" && chatHideMode) {
+    pool = pool.slice(-10);
+  }
+  const hits = pool
+    .filter(m => (m.text || m.caption || "").toLowerCase().includes(q))
     .reverse()
-    .slice(0, 20);
+    .slice(0, 30);
 
   resBox.classList.remove("hidden");
   if (!hits.length) {

@@ -277,7 +277,7 @@ async function hydrateFromOfflineDB() {
 }
 
 /* ===================== 4. OFFLINE OUTBOX (AUTO-SEND ON RECONNECT) ===================== */
-function mergeOutboxIntoRenderedChat() {
+function mergeOutboxIntoRenderedChat(preserveScroll = false) {
   if (!offlineOutbox.length || !PM.currentUser) return;
   const list = document.getElementById("messagesList");
   if (!list) return;
@@ -310,7 +310,7 @@ function mergeOutboxIntoRenderedChat() {
     list.appendChild(row);
   });
 
-  if (PM.inChatRoom && typeof scrollToBottom === "function") scrollToBottom();
+  if (!preserveScroll && PM.inChatRoom && typeof scrollToBottom === "function") scrollToBottom();
 }
 
 let flushingOutbox = false;
@@ -481,9 +481,9 @@ function installOfflineHooks() {
 
   // 2) Wrap renderAllMessages -> Mirror Messages + Prefetch Media + Show Offline Outbox
   const _origRenderMsgs = window.renderAllMessages;
-  window.renderAllMessages = function () {
-    _origRenderMsgs();
-    mergeOutboxIntoRenderedChat();
+  window.renderAllMessages = function (...args) {
+    _origRenderMsgs(...args);
+    mergeOutboxIntoRenderedChat(!!args[0]);
     if (PM.messagesMap && Object.keys(PM.messagesMap).length) {
       scheduleIdbSave("messages", () => PM.messagesMap);
       scheduleIdbSave("media_sync", () => {

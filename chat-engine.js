@@ -12,6 +12,173 @@ let lastTapTime = 0;
 let lastTapId = null;
 let deferredPwaPrompt = null;
 
+// Lifetime Chat Pagination + Hide Mode (Last 10 Only, Zero Deletion)
+let chatHideMode = localStorage.getItem("pm_chat_hide_10") === "1";
+let visibleMsgLimit = 100;
+
+// Mobile Hardware/Gesture Back Button 1-Step Handler
+let lastBackExitTime = 0;
+let backGuardReady = false;
+
+function ensureBackGuard() {
+  try {
+    if (!history.state || !history.state.pmBackGuard) {
+      history.pushState({ pmBackGuard: 1 }, "");
+    }
+    backGuardReady = true;
+  } catch (_) {}
+}
+
+function handleAppBackStep() {
+  // 1) Fullscreen Image Lightbox
+  const lb = document.getElementById("imgLightbox");
+  if (lb && !lb.classList.contains("hidden")) {
+    lb.classList.add("hidden");
+    return true;
+  }
+
+  // 2) Fullscreen Story Viewer
+  const sv = document.getElementById("storyViewer");
+  if (sv && !sv.classList.contains("hidden")) {
+    if (typeof closeStoryViewer === "function") closeStoryViewer();
+    else sv.classList.add("hidden");
+    return true;
+  }
+
+  // 3) Any Open Modal (Close top-most open modal)
+  const openModals = Array.from(document.querySelectorAll(".modal-backdrop:not(.hidden)"));
+  if (openModals.length > 0) {
+    openModals[openModals.length - 1].classList.add("hidden");
+    return true;
+  }
+
+  // 4) Refresh Birthday Overlay
+  const bdayRef = document.getElementById("bdayRefreshOverlay");
+  if (bdayRef && !bdayRef.classList.contains("hidden")) {
+    if (typeof dismissRefreshBday === "function") dismissRefreshBday();
+    return true;
+  }
+
+  // 5) Birthday Portal Slides -> Step back 1 slide
+  const bdayPort = document.getElementById("birthdayPortal");
+  if (bdayPort && !bdayPort.classList.contains("hidden")) {
+    if (typeof currentSlideIdx !== "undefined" && currentSlideIdx > 0 && typeof changeSlide === "function") {
+      changeSlide(-1);
+      return true;
+    }
+    return false;
+  }
+
+  // 6) Active Chat Room -> Close Chat Room (return to DM / previous tab)
+  const chatEl = document.getElementById("chatApp");
+  if (chatEl && !chatEl.classList.contains("hidden")) {
+    if (typeof closeChatRoom === "function") closeChatRoom();
+    else chatEl.classList.add("hidden");
+    return true;
+  }
+
+  // 7) Viewing Partner's Profile -> Back to My Profile
+  if (
+    PM.activeTab === "profile" &&
+    PM.currentUser &&
+    typeof viewingProfileUid !== "undefined" &&
+    viewingProfileUid &&
+    viewingProfileUid !== PM.currentUser.uid
+  ) {
+    viewingProfileUid = PM.currentUser.uid;
+    if (typeof renderProfilePage === "function") renderProfilePage(viewingProfileUid);
+    return true;
+  }
+
+  // 8) Non-Home Tab -> Go 1 step back in Tab Stack
+  if (typeof navTabStack !== "undefined" && navTabStack.length > 1) {
+    navTabStack.pop();
+    const prevTab = navTabStack[navTabStack.length - 1] || "home";
+    if (typeof switchTab === "function") switchTab(prevTab, true);
+    return true;
+  }
+  if (PM.activeTab && PM.activeTab !== "home") {
+    if (typeof switchTab === "function") switchTab("home", true);
+    return true;
+  }
+
+  // Already on Home root
+  return false;
+}
+
+function initMobileBackNavigation() {
+  try {
+    history.replaceState({ pmRoot: true }, "");
+    history.pushState({ pmBackGuard: 1 }, "");
+    backGuardReady = true;
+  } catch (_) {}
+
+  // Ensure user-gesture backed guard state on Android Chrome
+  const armOnGesture = () => {
+    if (!history.state || !history.state.pmBackGuard) {
+      ensureBackGuard();
+    }
+  };
+  document.addEventListener("pointerdown", armOnGesture, { passive: true });
+  document.addEventListener("click", armOnGesture, { passive: true });
+
+  window.addEventListener("popstate", () => {
+    const handled = handleAppBackStep();
+    if (handled) {
+      lastBackExitTime = 0;
+      ensureBackGuard();
+      return;
+    }
+
+    // Double-Back-To-Exit on Home screen (prevents accidental app close)
+    const now = Date.now();
+    if (now - lastBackExitTime < 2200) {
+      // Allow exiting the app on second back press within 2.2s
+      return;
+    }
+    lastBackExitTime = now;
+    showToast("Exit karne ke liye ek baar aur Back dabayein");
+    ensureBackGuard();
+  });
+
+  // Expose hook for Phase 3 Native Android APK onBackPressed()
+  window.handleNativeBackPress = handleAppBackStep;
+}
+
+window.addEventListener("DOMContentLoaded", initMobileBackNavigation);
+
+/* ===================== CHAT HIDE-10 TOGGLE (NEVER DELETES) ===================== */
+function updateChatHideBtnUI() {
+  const btn = document.getElementById("chatHideBtn");
+  if (!btn) return;
+  btn.classList.toggle("hide-active", chatHideMode);
+  btn.textContent = chatHideMode ? "🙈" : "👁️";
+  btn.title = chatHideMode
+    ? "Hidden Mode ON (Last 10) • Tap to Show All"
+    : "Hide Old Chat (Show Last 10)";
+}
+
+function toggleChatHideMode(forceState = null) {
+  chatHideMode = (forceState !== null) ? !!forceState : !chatHideMode;
+  localStorage.setItem("pm_chat_hide_10", chatHideMode ? "1" : "0");
+  updateChatHideBtnUI();
+  renderAllMessages(false, true);
+  if (chatHideMode) {
+    showToast("🙈 Purani chat hide (Sirf last 10 messages)");
+  } else {
+    showToast("👁️ Puri lifetime chat show ho gayi");
+  }
+}
+
+function loadOlderMessages(loadAll = false) {
+  if (loadAll) {
+    visibleMsgLimit = 1000000;
+  } else {
+    visibleMsgLimit += 150;
+  }
+  renderAllMessages(true, false);
+}
+
 /* ===================== 1. PWA INSTALL HOOK (READY FOR PHASE 2) ===================== */
 window.addEventListener("beforeinstallprompt", (e) => {
   e.preventDefault();
@@ -219,6 +386,7 @@ function initChatBgSlideshow() {
 function initChatEngine() {
   initChatBgSlideshow();
   refreshNicknameLabels();
+  updateChatHideBtnUI();
 
   // Sync Nicknames (with auto-repair if previously swapped)
   db.ref("settings/nicknames").on("value", (snap) => {
@@ -306,7 +474,7 @@ function initChatEngine() {
   });
 
   // Listen to Real-Time Messages
-  db.ref("messages").limitToLast(250).on("value", (snap) => {
+  db.ref("messages").on("value", (snap) => {
     const newData = snap.val() || {};
     if (initialMessagesLoaded) {
       Object.entries(newData).forEach(([id, m]) => {
@@ -439,25 +607,67 @@ function markVisibleMessagesSeen() {
 }
 
 /* ===================== 5. RENDER MESSAGES & SWIPE-TO-REPLY ===================== */
-function renderAllMessages() {
+function renderAllMessages(preserveScroll = false, forceBottom = false) {
   const list = document.getElementById("messagesList");
   if (!list || !PM.currentUser) return;
+
+  const prevScrollHeight = list.scrollHeight;
+  const prevScrollTop = list.scrollTop;
+  const wasNearBottom = (list.scrollHeight - list.scrollTop - list.clientHeight) < 160;
+
   const intro = list.querySelector(".chat-intro");
   list.innerHTML = "";
-  if (intro) list.appendChild(intro);
 
-  const entries = Object.entries(PM.messagesMap || {}).sort((a, b) => (a[1].timestamp || 0) - (b[1].timestamp || 0));
-  let lastDateStr = "";
+  const allEntries = Object.entries(PM.messagesMap || {})
+    .filter(([, m]) => m && !(m.deletedFor && m.deletedFor[PM.currentUser.uid]))
+    .sort((a, b) => (a[1].timestamp || 0) - (b[1].timestamp || 0));
 
-  entries.forEach(([id, m]) => {
-    if (m.deletedFor && m.deletedFor[PM.currentUser.uid]) return;
-
+  // Mark latest incoming messages delivered/seen cleanly
+  allEntries.slice(-40).forEach(([id, m]) => {
     if (m.sender !== PM.currentUser.uid) {
       if (!m.delivered) db.ref(`messages/${id}/delivered`).set(true);
       if (!m.seen && PM.inChatRoom && document.visibilityState === "visible" && PM.myPrivacy.showSeen !== false) {
         db.ref(`messages/${id}/seen`).set(true);
       }
     }
+  });
+
+  let entries = allEntries;
+  if (chatHideMode) {
+    // Hide older messages locally — show ONLY latest 10 (NOTHING is deleted!)
+    const hiddenCount = Math.max(0, allEntries.length - 10);
+    entries = allEntries.slice(-10);
+    if (hiddenCount > 0) {
+      const bar = document.createElement("div");
+      bar.className = "chat-history-bar hidden-mode";
+      bar.innerHTML = `🙈 ${hiddenCount} purane messages hidden • <span class="chat-history-link">Show All</span>`;
+      bar.onclick = () => toggleChatHideMode(false);
+      list.appendChild(bar);
+    }
+  } else {
+    if (allEntries.length > visibleMsgLimit) {
+      const remaining = allEntries.length - visibleMsgLimit;
+      entries = allEntries.slice(-visibleMsgLimit);
+      const bar = document.createElement("div");
+      bar.className = "chat-history-bar";
+      bar.innerHTML = `<span>⬆️ Load Older (${remaining} more)</span>`;
+      bar.onclick = () => loadOlderMessages(false);
+
+      const allSpan = document.createElement("span");
+      allSpan.className = "chat-history-link";
+      allSpan.textContent = "Show All";
+      allSpan.onclick = (e) => { e.stopPropagation(); loadOlderMessages(true); };
+      bar.appendChild(allSpan);
+
+      list.appendChild(bar);
+    } else if (intro) {
+      list.appendChild(intro);
+    }
+  }
+
+  let lastDateStr = "";
+
+  entries.forEach(([id, m]) => {
 
     const dStr = new Date(m.timestamp || Date.now()).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
     if (dStr !== lastDateStr) {
@@ -656,7 +866,11 @@ function renderAllMessages() {
     list.appendChild(row);
   });
 
-  if (PM.inChatRoom) scrollToBottom();
+  if (preserveScroll) {
+    list.scrollTop = Math.max(0, list.scrollHeight - prevScrollHeight + prevScrollTop);
+  } else if (PM.inChatRoom && (forceBottom || wasNearBottom || prevScrollHeight === 0)) {
+    scrollToBottom();
+  }
 }
 
 function attachSwipeToReply(row, msgId) {
@@ -743,6 +957,7 @@ function sendTextMessage(effectName = null, customText = null) {
   document.getElementById("micBtn").classList.remove("hidden");
   db.ref(`status/${PM.currentUser.uid}/typing`).set(false);
   clearReply();
+  setTimeout(scrollToBottom, 50);
 }
 
 function sendQuickHeart() {
@@ -1449,4 +1664,5 @@ function openLightbox(url) {
   document.getElementById("lbImage").src = url;
   document.getElementById("lbDownload").href = url;
   document.getElementById("imgLightbox").classList.remove("hidden");
+  ensureBackGuard();
 }
