@@ -1,5 +1,5 @@
 /* =====================================================================
-   P.M. PRIVATE INSTAGRAM WORLD — CHAT-ENGINE.JS (PHASE 1, PART 3)
+   P.M. PRIVATE WORLD — CHAT-ENGINE.JS (FINAL CLEAN)
    Auth Boot, Smart In-Chat Notifications, Real-Time DM, IG Reels in Chat,
    Swipe Reply, 8 Effects, HD Media, Voice Notes, WebRTC Calls & Privacy
 ===================================================================== */
@@ -297,7 +297,7 @@ function initChatEngine() {
     }
   });
 
-  // Sync Shared Chat Theme (Default Dark Instagram)
+  // Sync Shared Chat Theme (Default Dark Mode)
   db.ref("settings/chatTheme").on("value", (snap) => {
     const theme = snap.val() || "dark";
     const app = document.getElementById("chatApp");
@@ -357,7 +357,7 @@ function initChatEngine() {
   listenForCalls();
 }
 
-/* ===================== 4. SMART INSTAGRAM NOTIFICATION LOGIC ===================== */
+/* ===================== 4. SMART NOTIFICATION LOGIC ===================== */
 function playMsgChime() {
   try {
     const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -553,7 +553,7 @@ function renderAllMessages() {
         card.innerHTML = `
           <iframe src="${m.embedUrl}" allowtransparency="true" allowfullscreen></iframe>
           <div class="chat-reel-foot">
-            <span>🎬 Instagram Reel</span>
+            <span>🎬 Shared Reel</span>
             <a href="${m.originalUrl || "#"}" target="_blank" style="color:#0095f6;text-decoration:none;font-weight:700;" onclick="event.stopPropagation()">Open ↗</a>
           </div>`;
       } else {
@@ -706,7 +706,7 @@ function sendTextMessage(effectName = null, customText = null) {
   const text = (customText !== null ? customText : input.value).trim();
   if (!text || !PM.currentUser) return;
 
-  // Auto-detect real Instagram Reel / Post link pasted in chat!
+  // Auto-detect public Reel / Post link pasted in chat!
   const igParsed = !effectName ? extractInstagramEmbedUrl(text) : null;
   let payload;
   if (igParsed) {
@@ -716,7 +716,7 @@ function sendTextMessage(effectName = null, customText = null) {
       source: "instagram",
       embedUrl: igParsed.embedUrl,
       originalUrl: igParsed.originalUrl,
-      caption: "Instagram Reel 🎬",
+      caption: "Shared Reel 🎬",
       timestamp: Date.now(),
       delivered: false,
       seen: false

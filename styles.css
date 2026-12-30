@@ -1,6 +1,6 @@
 /* =====================================================================
-   P.M. PRIVATE INSTAGRAM WORLD — STYLES.CSS (PHASE 1, PART 1)
-   Includes: Birthday Portal + Instagram Dark UI + VIP Perks + Privacy Shield
+   P.M. PRIVATE WORLD — STYLES.CSS (FINAL CLEAN)
+   Includes: Birthday Portal + P.M. Dark UI + VIP Perks + Privacy Shield
 ===================================================================== */
 
 :root {
@@ -17,7 +17,7 @@
   --ribbon-color: linear-gradient(90deg, #ff758c 0%, #ff4d79 50%, #ff758c 100%);
   --ribbon-border: #ffd6e0;
 
-  /* Instagram Dark Mode Core Palette */
+  /* P.M. Dark Mode Core Palette */
   --ig-bg: #000000;
   --ig-surface: #121212;
   --ig-surface-2: #1e1e1e;
@@ -30,7 +30,7 @@
   --ig-grad: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5);
   --ig-vip-grad: linear-gradient(135deg, #fbbf24, #f43f5e, #8b5cf6);
 
-  /* Chat Bubble Theme Defaults (Dark Instagram) */
+  /* Chat Bubble Theme Defaults (Dark Mode) */
   --ig-me-bubble: linear-gradient(135deg, #7c3aed, #ec4899);
   --ig-me-text: #ffffff;
   --ig-other-bubble: #262626;
@@ -579,7 +579,7 @@ img, video {
 .nav-prev { flex: 0.45; background: rgba(255,255,255,0.85); color: var(--text-main); border: 1px solid var(--card-border); }
 .nav-next { background: var(--ribbon-color); color: #ffffff; box-shadow: 0 8px 20px rgba(255, 77, 121, 0.28); }
 
-/* ===================== INSTAGRAM DARK LOGIN SCREEN ===================== */
+/* ===================== PRIVATE ACCESS SCREEN ===================== */
 #loginScreen {
   position: fixed;
   inset: 0;
@@ -643,7 +643,7 @@ img, video {
 .login-error { color: #ff5c6c; font-size: 12.5px; margin-top: 10px; min-height: 18px; }
 .login-lock-note { margin-top: 16px; font-size: 11.5px; color: #737373; }
 
-/* ===================== MAIN INSTAGRAM APP SHELL ===================== */
+/* ===================== MAIN P.M. APP SHELL ===================== */
 #igShell {
   position: fixed;
   inset: 0;

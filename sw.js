@@ -1,11 +1,11 @@
 /* =====================================================================
    P.M. PRIVATE WORLD — SW.JS (PHASE 3, PART 1: OFFLINE + BACKGROUND PUSH)
    - Offline App Shell, Firebase SDK, Fonts & Cloudinary Media (206 Range)
-   - Background Push Notifications (Instagram-style, works when app closed)
+   - Background Push Notifications (works when app closed)
    - Notification Tap -> Opens/Focuses directly into Active Chat Room
 ===================================================================== */
 
-const SHELL_CACHE = "pm-shell-v4";
+const SHELL_CACHE = "pm-shell-v6";
 const MEDIA_CACHE = "pm-media-v3";
 const MAX_AUTO_VIDEO_BYTES = 25 * 1024 * 1024;
 

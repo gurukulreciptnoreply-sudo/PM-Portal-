@@ -1,7 +1,7 @@
 /* =====================================================================
-   P.M. PRIVATE INSTAGRAM WORLD — IG-FEED.JS (PHASE 1, PART 2)
+   P.M. PRIVATE WORLD — IG-FEED.JS (FINAL CLEAN)
    5-Tab Navigation, Stories (24h), Notes (Music+Text), Home Feed,
-   Reels (Private + Real Instagram Embeds), Explore & Verified Profiles
+   Reels (Private + External Embeds), Explore & Verified Profiles
 ===================================================================== */
 
 let viewingProfileUid = null;
@@ -482,7 +482,7 @@ function sharePostToDm(postId) {
   openChatRoom();
 }
 
-/* ===================== 6. REELS (PRIVATE HD + REAL INSTAGRAM EMBEDS) ===================== */
+/* ===================== 6. REELS (PRIVATE HD + LINK EMBEDS) ===================== */
 function renderReelsFeed() {
   const feed = document.getElementById("reelsFeed");
   if (!feed || !PM.currentUser) return;
@@ -497,7 +497,7 @@ function renderReelsFeed() {
         <div style="font-size:48px;">🎬</div>
         <div style="font-size:18px;font-weight:700;">P.M. Reels</div>
         <div style="font-size:13px;color:#a8a8a8;max-width:290px;line-height:1.5;">
-          Apni private HD reels upload karo ya asli Instagram ki kisi bhi Reel ka link paste karke saath dekho aur DM me bhejo.
+          Apni private HD reels upload karo ya kisi bhi public Reel ka link paste karke saath dekho aur DM me bhejo.
         </div>
         <div style="display:flex;gap:10px;width:100%;max-width:300px;">
           <button class="prof-btn primary" onclick="openCreateTab('reel')">+ Upload Reel</button>
@@ -526,7 +526,7 @@ function renderReelsFeed() {
           <button class="reel-rail-btn" onclick="shareReelToDm('${r.id}')" title="Send in DM">➤</button>
           <div class="reel-rail-lbl">Send</div>
           ${r.source === "instagram"
-            ? `<a class="reel-rail-btn" href="${r.originalUrl}" target="_blank" style="text-decoration:none;font-size:16px;" title="Open in Instagram">↗</a>`
+            ? `<a class="reel-rail-btn" href="${r.originalUrl}" target="_blank" style="text-decoration:none;font-size:16px;" title="Open Original Link">↗</a>`
             : `<a class="reel-rail-btn" href="${r.mediaUrl}" target="_blank" download style="text-decoration:none;font-size:16px;" title="Download HD">⬇️</a>`}
           ${r.uid === PM.currentUser.uid ? `<button class="reel-rail-btn" style="font-size:16px;" onclick="deleteReel('${r.id}')">🗑️</button>` : ""}
         </div>
@@ -577,7 +577,7 @@ function saveIgReelLink(alsoSendDm) {
   const caption = document.getElementById("igReelCapInput").value.trim();
   const parsed = extractInstagramEmbedUrl(raw);
   if (!parsed) {
-    showToast("Sahi Instagram Reel ya Post link paste karo");
+    showToast("Sahi public Reel ya Post link paste karo");
     return;
   }
 
@@ -586,7 +586,7 @@ function saveIgReelLink(alsoSendDm) {
     source: "instagram",
     embedUrl: parsed.embedUrl,
     originalUrl: parsed.originalUrl,
-    caption: caption || "Instagram Reel ✨",
+    caption: caption || "Shared Reel ✨",
     timestamp: Date.now()
   });
 
@@ -597,7 +597,7 @@ function saveIgReelLink(alsoSendDm) {
       source: "instagram",
       embedUrl: parsed.embedUrl,
       originalUrl: parsed.originalUrl,
-      caption: caption || "Sent an Instagram reel 🎬",
+      caption: caption || "Sent a reel 🎬",
       timestamp: Date.now(),
       delivered: false,
       seen: false
@@ -607,7 +607,7 @@ function saveIgReelLink(alsoSendDm) {
   document.getElementById("igReelUrlInput").value = "";
   document.getElementById("igReelCapInput").value = "";
   closeModal("addIgReelModal");
-  showToast(alsoSendDm ? "Reel added & sent in DM!" : "Instagram Reel added!");
+  showToast(alsoSendDm ? "Reel added & sent in DM!" : "Reel added!");
   if (alsoSendDm) openChatRoom();
   else switchTab("reels");
 }

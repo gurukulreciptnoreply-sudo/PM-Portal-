@@ -3,15 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>P.M. • Private Instagram</title>
+<title>P.M. • Private World</title>
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="manifest" href="manifest.json">
 
-<!-- Fonts for Instagram UI + 8-Year Birthday Themes -->
+<!-- Fonts for P.M. UI + 8-Year Birthday Themes -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Dancing+Script:wght@700&family=Great+Vibes&family=Inter:wght@400;500;600;700&family=Kaushan+Script&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Pacifico&family=Playfair+Display:ital,wght@0,600;1,600;1,700&family=Poppins:wght@400;500;600;700&family=Sacramento&family=Satisfy&display=swap" rel="stylesheet">
@@ -217,7 +218,7 @@
         <div class="slide-tag">🔐 Final Surprise Unlocked</div>
         <h1 class="slide-h1">Welcome To Our World</h1>
         <div class="quote-card" style="text-align:center;font-size:15px;line-height:1.75;padding:18px 14px;">
-          Oo mari trf hu choto so surprise hh taki katr betuu jiiii 🥰 Aapnu kud ko personal instagram hh ooo jka m aapa bat krr ska bina koi security reson kkk.
+          Oo mari trf hu choto so surprise hh taki katr betuu jiiii 🥰 Aapnu kud ko personal app hh ooo jka m aapa bat krr ska bina koi security reson kkk.
         </div>
       </div>
     </div>
@@ -229,27 +230,27 @@
   </div>
 </section>
 
-<!-- ===================== 2. INSTAGRAM DARK LOGIN SCREEN ===================== -->
+<!-- ===================== 2. PRIVATE ACCESS SCREEN ===================== -->
 <section id="loginScreen" class="hidden">
   <div class="login-card">
     <img src="icon.png" alt="P.M." class="login-logo-img">
     <div class="ig-brand-logo">P.M.</div>
-    <div class="login-sub">Private Instagram • Only Piyush &amp; Monika</div>
+    <div class="login-sub">Private Space • Piyush &amp; Monika</div>
     <form id="loginForm" onsubmit="handleLogin(event)">
       <div class="ig-input-group">
-        <input type="text" id="loginUser" class="ig-input" placeholder="Username (monika ya piyush)" autocomplete="username" required>
+        <input type="text" id="loginUser" class="ig-input" placeholder="Member ID (monika ya piyush)" autocomplete="off" required>
       </div>
       <div class="ig-input-group">
-        <input type="password" id="loginPass" class="ig-input" placeholder="Password" autocomplete="current-password" required>
+        <input type="password" id="loginPass" class="ig-input" placeholder="Secret Key" autocomplete="off" required>
       </div>
-      <button type="submit" class="ig-login-btn" id="loginSubmitBtn">Log In</button>
+      <button type="submit" class="ig-login-btn" id="loginSubmitBtn">Enter P.M.</button>
       <div class="login-error" id="loginError"></div>
     </form>
     <div class="login-lock-note">🔒 Stay logged in until you log out</div>
   </div>
 </section>
 
-<!-- ===================== 3. MAIN INSTAGRAM APP SHELL (5 TABS) ===================== -->
+<!-- ===================== 3. MAIN P.M. APP SHELL (5 TABS) ===================== -->
 <section id="igShell" class="hidden">
 
   <!-- TAB 1: HOME (Stories + Feed) -->
@@ -277,7 +278,7 @@
     </div>
   </div>
 
-  <!-- TAB 2: REELS (Private HD Reels + Real Instagram Reel Embeds) -->
+  <!-- TAB 2: REELS (Private HD Reels + Reel Links) -->
   <div id="tabReels" class="ig-tab-view">
     <div class="reels-topbar">
       <button class="ig-top-icon" style="background:rgba(0,0,0,0.45);" onclick="openCreateTab('reel')" title="Add Reel">+</button>
@@ -285,7 +286,7 @@
         <span>Reels</span>
         <span style="color:#a8a8a8;font-size:14px;">P.M. VIP</span>
       </div>
-      <button class="ig-top-icon" style="background:rgba(0,0,0,0.45);" onclick="openModal('addIgReelModal')" title="Add Instagram Reel Link">🔗</button>
+      <button class="ig-top-icon" style="background:rgba(0,0,0,0.45);" onclick="openModal('addIgReelModal')" title="Add Reel Link">🔗</button>
     </div>
     <div class="reels-feed" id="reelsFeed"></div>
   </div>
@@ -307,7 +308,7 @@
         <input type="text" id="dmSearchInput" class="dm-search-pill" placeholder="🔍 Search messages..." oninput="filterDmMessages(this.value)">
       </div>
 
-      <!-- Instagram Notes Strip -->
+      <!-- Notes Strip -->
       <div class="notes-strip" id="notesStrip"></div>
 
       <!-- Messages Section -->
@@ -334,7 +335,7 @@
   <div id="tabExplore" class="ig-tab-view">
     <div style="padding:max(10px, env(safe-area-inset-top)) 14px 8px;background:#000;display:flex;gap:8px;align-items:center;">
       <input type="text" id="exploreSearchInput" class="dm-search-pill" placeholder="🔍 Search posts, reels & memories..." oninput="renderExploreGrid()">
-      <button class="ig-top-icon" onclick="openModal('addIgReelModal')" title="Add Instagram Reel">🔗</button>
+      <button class="ig-top-icon" onclick="openModal('addIgReelModal')" title="Add Reel Link">🔗</button>
     </div>
     <div class="ig-scroll-body">
       <div class="explore-grid" id="exploreGrid"></div>
@@ -482,7 +483,7 @@
     <div class="ig-pill-box" id="normalInputBox">
       <button class="ig-cam-btn" title="Send HD Photo or Video" onclick="document.getElementById('mediaInput').click()">📷</button>
       <input type="file" id="mediaInput" accept="image/*,video/*" class="hidden" onchange="handleMediaUpload(event)">
-      <input type="text" id="msgInput" placeholder="Message or paste IG Reel link..." autocomplete="off">
+      <input type="text" id="msgInput" placeholder="Message or paste Reel link..." autocomplete="off">
       <button class="ig-action-mini" id="effectBtn" title="Special Effects" onclick="openEffectsTray()">✨</button>
       <button class="ig-action-mini" id="micBtn" title="Voice Note" onclick="startVoiceRecording()">🎙️</button>
       <button class="ig-action-mini" id="quickHeartBtn" title="Send Heart" onclick="sendQuickHeart()">❤️</button>
@@ -545,14 +546,14 @@
   </div>
 </div>
 
-<!-- Add Real Instagram Reel Link Modal -->
+<!-- Add Reel Link Modal -->
 <div class="modal-backdrop center hidden" id="addIgReelModal" onclick="closeModalOnBg(event,'addIgReelModal')">
   <div class="modal-sheet">
-    <div class="sheet-title">🔗 Add Instagram Reel</div>
+    <div class="sheet-title">🔗 Add Reel Link</div>
     <div style="font-size:12px;color:#a8a8a8;margin-bottom:10px;line-height:1.45;">
-      Asli Instagram ki kisi bhi Reel ka link paste karo — yeh Reels tab mein add ho jayegi aur DM me bhi share kar sakoge.
+      Kisi bhi public Reel ka link paste karo — yeh Reels tab mein add ho jayegi aur DM me bhi share kar sakoge.
     </div>
-    <input type="url" id="igReelUrlInput" class="ig-input" placeholder="https://www.instagram.com/reel/..." style="margin-bottom:10px;">
+    <input type="url" id="igReelUrlInput" class="ig-input" placeholder="Paste Reel link here (https://...)" style="margin-bottom:10px;">
     <input type="text" id="igReelCapInput" class="ig-input" placeholder="Note / Caption (optional)" style="margin-bottom:14px;">
     <div style="display:flex;gap:10px;">
       <button class="prof-btn" onclick="saveIgReelLink(false)">Add to Reels Tab</button>
@@ -707,7 +708,7 @@
     <button class="sheet-btn" onclick="openOfflineStorageModal()">💾 Offline Storage &amp; Sync</button>
     <button class="sheet-btn hidden" id="installPwaBtn" onclick="triggerPwaInstall()">📲 Install P.M. App</button>
     <button class="sheet-btn danger" onclick="handleLogout()">🚪 Log Out</button>
-    <div class="secret-ver-footer" id="secretPrivacyTrigger" onclick="handleSecretTap()">P.M. Private • v3.0</div>
+    <div class="secret-ver-footer" id="secretPrivacyTrigger" onclick="handleSecretTap()">P.M. Private • v3.1</div>
   </div>
 </div>
 
